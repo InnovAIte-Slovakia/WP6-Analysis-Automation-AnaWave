@@ -1,0 +1,330 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 880" width="900" height="880">
+  <!-- Generated/modified by AI Kilo Code 7.4.22-gratex-016, used model litellm/glm-5.3-flash -->
+  <metadata>Generated/modified by AI Kilo Code 7.4.22-gratex-016, used model litellm/glm-5.3-flash</metadata>
+  <defs>
+    <!-- Gradients -->
+    <linearGradient id="orchGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a365d;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#2a4a7f;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="subagentGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#2d6a4f;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#40916c;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="approvalGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#b5451a;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#d4732a;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="handoffGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#7b2cbf;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#9d4edd;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="deliverGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#006d77;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0891b2;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f8f9fa;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#e9ecef;stop-opacity:1" />
+    </linearGradient>
+
+    <!-- Shadows -->
+    <filter id="shadow" x="-3%" y="-3%" width="106%" height="106%">
+      <feDropShadow dx="2" dy="3" stdDeviation="4" flood-color="#00000030"/>
+    </filter>
+    <filter id="shadowSmall" x="-3%" y="-3%" width="106%" height="106%">
+      <feDropShadow dx="1" dy="2" stdDeviation="2" flood-color="#00000025"/>
+    </filter>
+
+    <!-- Arrow markers -->
+    <marker id="arrowHead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#495057"/>
+    </marker>
+    <marker id="arrowHeadOrange" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#d4732a"/>
+    </marker>
+    <marker id="arrowHeadPurple" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#9d4edd"/>
+    </marker>
+    <marker id="arrowHeadBlue" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#2a4a7f"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="900" height="880" rx="12" fill="url(#bgGrad)"/>
+
+  <!-- Title -->
+  <text x="450" y="38" text-anchor="middle" font-family="Segoe UI, system-ui, sans-serif" font-size="20" font-weight="700" fill="#1a1a2e">Orchestrator-Subagent Architecture</text>
+  <text x="450" y="60" text-anchor="middle" font-family="Segoe UI, system-ui, sans-serif" font-size="12" fill="#6c757d">BA Pipeline for Change Request Processing — Mermaid default · EA optional by config (Steps 5/6/8)</text>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!-- TIER 1: ORCHESTRATOR (ba-orchestrator) -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <rect x="60" y="80" width="780" height="204" rx="10" fill="url(#orchGrad)" filter="url(#shadow)" opacity="0.95"/>
+  <rect x="60" y="80" width="780" height="28" rx="10" fill="#0f2440"/>
+  <text x="90" y="99" font-family="Segoe UI, system-ui, sans-serif" font-size="11" font-weight="700" fill="#90caf9">TIER 1 — BA-ORCHESTRATOR</text>
+  <text x="830" y="99" text-anchor="end" font-family="Segoe UI, system-ui, sans-serif" font-size="9" fill="#90caf9">Phases 1+2 inline (Steps 0–5) · coordination</text>
+
+  <!-- Discovery Steps (0 through 5) -->
+  <g transform="translate(80,116)">
+    <rect x="0" y="0" width="210" height="25" rx="5" fill="#ffffff18"/>
+    <text x="10" y="17" font-family="Segoe UI, system-ui, sans-serif" font-size="10" fill="#e3f2fd">Step 0: Config injection</text>
+
+    <rect x="0" y="26" width="210" height="25" rx="5" fill="#ffffff18"/>
+    <text x="10" y="43" font-family="Segoe UI, system-ui, sans-serif" font-size="10" fill="#e3f2fd">Step 1: ana-doc-guard</text>
+
+    <rect x="0" y="52" width="210" height="25" rx="5" fill="#ffffff18"/>
+    <text x="10" y="69" font-family="Segoe UI, system-ui, sans-serif" font-size="10" fill="#e3f2fd">Step 2: BA Brief</text>
+
+    <rect x="0" y="78" width="210" height="25" rx="5" fill="#ffffff18"/>
+    <text x="10" y="95" font-family="Segoe UI, system-ui, sans-serif" font-size="10" fill="#e3f2fd">Step 3: FR / NFR</text>
+
+    <rect x="0" y="104" width="210" height="25" rx="5" fill="#ffffff18"/>
+    <text x="10" y="121" font-family="Segoe UI, system-ui, sans-serif" font-size="10" fill="#e3f2fd">Step 4: UC document</text>
+
+    <rect x="0" y="130" width="210" height="25" rx="5" fill="#ffffff18"/>
+    <text x="10" y="147" font-family="Segoe UI, system-ui, sans-serif" font-size="9.5" fill="#e3f2fd">Step 5: Diagrams (Mermaid — EA No)</text>
+  </g>
+
+  <!-- Orchestrator tools -->
+  <g transform="translate(306,116)">
+    <rect x="0" y="0" width="164" height="155" rx="8" fill="#ffffff10" stroke="#ffffff20" stroke-width="1"/>
+    <text x="12" y="20" font-family="Segoe UI, system-ui, sans-serif" font-size="10" font-weight="600" fill="#bbdefb">TOOLS &amp; RESOURCES</text>
+    <line x1="12" y1="26" x2="152" y2="26" stroke="#ffffff20" stroke-width="1"/>
+    <text x="16" y="42" font-family="Segoe UI, system-ui, sans-serif" font-size="9.5" fill="#cfd8dc">• Step-0 config injection</text>
+    <text x="16" y="58" font-family="Segoe UI, system-ui, sans-serif" font-size="9.5" fill="#cfd8dc">• Skills loading (parallel)</text>
+    <text x="16" y="74" font-family="Segoe UI, system-ui, sans-serif" font-size="9.5" fill="#cfd8dc">• CHR classification</text>
+    <text x="16" y="90" font-family="Segoe UI, system-ui, sans-serif" font-size="9.5" fill="#cfd8dc">• Templates &amp; vocab</text>
+    <text x="16" y="106" font-family="Segoe UI, system-ui, sans-serif" font-size="9.5" fill="#cfd8dc">• Review gates ×3 (STOP)</text>
+    <text x="16" y="122" font-family="Segoe UI, system-ui, sans-serif" font-size="9.5" fill="#cfd8dc">• Loop mgmt (3↔4, 7→4)</text>
+    <text x="16" y="138" font-family="Segoe UI, system-ui, sans-serif" font-size="9.5" fill="#cfd8dc">• Final synthesis</text>
+  </g>
+
+  <!-- Orchestrator outputs -->
+  <g transform="translate(486,116)">
+    <rect x="0" y="0" width="164" height="155" rx="8" fill="#ffffff10" stroke="#ffffff20" stroke-width="1"/>
+    <text x="12" y="20" font-family="Segoe UI, system-ui, sans-serif" font-size="10" font-weight="600" fill="#bbdefb">ARTIFACTS PRODUCED</text>
+    <line x1="12" y1="26" x2="152" y2="26" stroke="#ffffff20" stroke-width="1"/>
+    <text x="16" y="42" font-family="Segoe UI, system-ui, sans-serif" font-size="9.5" fill="#cfd8dc">• BA Brief (.md)</text>
+    <text x="16" y="58" font-family="Segoe UI, system-ui, sans-serif" font-size="9.5" fill="#cfd8dc">• FR/NFR Table (.md)</text>
+    <text x="16" y="74" font-family="Segoe UI, system-ui, sans-serif" font-size="9.5" fill="#cfd8dc">• UC documents (.md)</text>
+    <text x="16" y="90" font-family="Segoe UI, system-ui, sans-serif" font-size="9.5" fill="#cfd8dc">• Mermaid .md (EA No default)</text>
+    <text x="16" y="106" font-family="Segoe UI, system-ui, sans-serif" font-size="9.5" fill="#cfd8dc">• Complexity verdict</text>
+    <text x="16" y="122" font-family="Segoe UI, system-ui, sans-serif" font-size="9.5" fill="#cfd8dc">• Session log / memory</text>
+  </g>
+
+  <!-- Workflow controls -->
+  <g transform="translate(666,116)">
+    <rect x="0" y="0" width="164" height="155" rx="8" fill="#ffffff10" stroke="#ffffff20" stroke-width="1"/>
+    <text x="12" y="20" font-family="Segoe UI, system-ui, sans-serif" font-size="10" font-weight="600" fill="#bbdefb">WORKFLOW CONTROLS</text>
+    <line x1="12" y1="26" x2="152" y2="26" stroke="#ffffff20" stroke-width="1"/>
+    <text x="16" y="42" font-family="Segoe UI, system-ui, sans-serif" font-size="9.5" fill="#cfd8dc">• Simple / Complex path</text>
+    <text x="16" y="58" font-family="Segoe UI, system-ui, sans-serif" font-size="9.5" fill="#cfd8dc">• Loop 3↔4 (req ↔ UC)</text>
+    <text x="16" y="74" font-family="Segoe UI, system-ui, sans-serif" font-size="9.5" fill="#cfd8dc">• Loop 7→4 (new UC deps)</text>
+    <text x="16" y="90" font-family="Segoe UI, system-ui, sans-serif" font-size="9.5" fill="#cfd8dc">• Baseline commit → Step 6</text>
+    <text x="16" y="106" font-family="Segoe UI, system-ui, sans-serif" font-size="9.5" fill="#cfd8dc">• Delegate · wait for files</text>
+    <text x="16" y="122" font-family="Segoe UI, system-ui, sans-serif" font-size="9.5" fill="#cfd8dc">• Confirm before delegate</text>
+  </g>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!-- CONTEXT HANDOFF -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <rect x="170" y="306" width="560" height="92" rx="10" fill="url(#handoffGrad)" filter="url(#shadow)"/>
+  <text x="186" y="324" font-family="Segoe UI, system-ui, sans-serif" font-size="11" font-weight="700" fill="#ffffff">CONTEXT HANDOFF — 7-ELEMENT PROTOCOL</text>
+  <text x="186" y="339" font-family="Segoe UI, system-ui, sans-serif" font-size="9" fill="#e8d5f5">Structured delegation prompt → subagent (config injected downstream by orchestrator)</text>
+  <!-- 7 elements, row 1 -->
+  <g transform="translate(186,346)">
+    <rect x="0" y="0" width="76" height="16" rx="4" fill="#ffffff20"/>
+    <text x="8" y="12" font-family="Segoe UI, system-ui, sans-serif" font-size="8" fill="#f3e5f5">① CHR text</text>
+    <rect x="82" y="0" width="96" height="16" rx="4" fill="#ffffff20"/>
+    <text x="88" y="12" font-family="Segoe UI, system-ui, sans-serif" font-size="8" fill="#f3e5f5">② Artifact paths</text>
+    <rect x="184" y="0" width="110" height="16" rx="4" fill="#ffffff20"/>
+    <text x="190" y="12" font-family="Segoe UI, system-ui, sans-serif" font-size="8" fill="#f3e5f5">③ Complexity class</text>
+    <rect x="300" y="0" width="88" height="16" rx="4" fill="#ffffff20"/>
+    <text x="306" y="12" font-family="Segoe UI, system-ui, sans-serif" font-size="8" fill="#f3e5f5">④ Key context</text>
+  </g>
+  <!-- 7 elements, row 2 -->
+  <g transform="translate(186,370)">
+    <rect x="0" y="0" width="84" height="16" rx="4" fill="#ffffff20"/>
+    <text x="8" y="12" font-family="Segoe UI, system-ui, sans-serif" font-size="8" fill="#f3e5f5">⑤ Task list</text>
+    <rect x="90" y="0" width="96" height="16" rx="4" fill="#ffffff20"/>
+    <text x="96" y="12" font-family="Segoe UI, system-ui, sans-serif" font-size="8" fill="#f3e5f5">⑥ Output spec</text>
+    <rect x="192" y="0" width="106" height="16" rx="4" fill="#ffffff20"/>
+    <text x="198" y="12" font-family="Segoe UI, system-ui, sans-serif" font-size="8" fill="#f3e5f5">⑦ Constraints</text>
+    <text x="330" y="12" font-family="Segoe UI, system-ui, sans-serif" font-size="8" font-style="italic" fill="#e8d5f5">fallback: Step 0 re-read if not injected</text>
+  </g>
+
+  <!-- Arrow down from orchestrator to handoff -->
+  <line x1="450" y1="284" x2="450" y2="306" stroke="#9d4edd" stroke-width="2" marker-end="url(#arrowHeadPurple)"/>
+
+  <!-- Arrow down from handoff to subagents -->
+  <line x1="450" y1="398" x2="450" y2="414" stroke="#9d4edd" stroke-width="2" marker-end="url(#arrowHeadPurple)"/>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!-- TIER 2: SUBAGENTS -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <rect x="60" y="414" width="780" height="208" rx="10" fill="url(#subagentGrad)" filter="url(#shadow)" opacity="0.95"/>
+  <rect x="60" y="414" width="780" height="28" rx="10" fill="#1b4332"/>
+  <text x="90" y="433" font-family="Segoe UI, system-ui, sans-serif" font-size="11" font-weight="700" fill="#95d5b2">TIER 2 — SPECIALIZED SUBAGENTS</text>
+  <text x="830" y="433" text-anchor="end" font-family="Segoe UI, system-ui, sans-serif" font-size="9" fill="#95d5b2">Isolated sessions — state handoff via file paths only</text>
+
+  <!-- impact-analyst box -->
+  <g transform="translate(80,450)">
+    <rect x="0" y="0" width="240" height="158" rx="8" fill="#ffffff15" stroke="#ffffff25" stroke-width="1.5"/>
+    <rect x="0" y="0" width="240" height="24" rx="8" fill="#ffffff10"/>
+    <text x="14" y="17" font-family="Segoe UI, system-ui, sans-serif" font-size="12" font-weight="700" fill="#d8f3dc">🔍 impact-analyst</text>
+    <text x="230" y="17" text-anchor="end" font-family="Segoe UI, system-ui, sans-serif" font-size="8.5" fill="#95d5b2">Phase 3</text>
+    <!-- Steps -->
+    <text x="14" y="42" font-family="Segoe UI, system-ui, sans-serif" font-size="10" fill="#b7e4c7">Steps: 6 → 7 → 8</text>
+    <text x="14" y="57" font-family="Segoe UI, system-ui, sans-serif" font-size="8.5" fill="#b7e4c7">6: diagrams · 7: impact · 8: model changes</text>
+    <!-- Tools -->
+    <g transform="translate(14,63)">
+      <rect x="0" y="0" width="102" height="20" rx="4" fill="#ffffff15"/>
+      <text x="6" y="14" font-family="Segoe UI, system-ui, sans-serif" font-size="9" fill="#d8f3dc">⬡ diagrams/ea_*</text>
+      <rect x="106" y="0" width="112" height="20" rx="4" fill="#ffffff15"/>
+      <text x="112" y="14" font-family="Segoe UI, system-ui, sans-serif" font-size="9" fill="#d8f3dc">⬡ db/mongo-guru</text>
+    </g>
+    <g transform="translate(14,87)">
+      <rect x="0" y="0" width="98" height="20" rx="4" fill="#ffffff15"/>
+      <text x="6" y="14" font-family="Segoe UI, system-ui, sans-serif" font-size="9" fill="#d8f3dc">⬡ Service Map</text>
+      <rect x="102" y="0" width="96" height="20" rx="4" fill="#ffffff15"/>
+      <text x="108" y="14" font-family="Segoe UI, system-ui, sans-serif" font-size="9" fill="#d8f3dc">⬡ code search</text>
+    </g>
+    <!-- Note -->
+    <text x="14" y="115" font-family="Segoe UI, system-ui, sans-serif" font-size="8" fill="#b7e4c7">EA No: .md edits (filepath#nodeID)</text>
+    <text x="14" y="125" font-family="Segoe UI, system-ui, sans-serif" font-size="8" fill="#b7e4c7">EA Yes: analyze-ea-model · ea_* apply</text>
+    <!-- Output -->
+    <g transform="translate(14,129)">
+      <rect x="0" y="0" width="212" height="26" rx="6" fill="#ffffff10" stroke="#ffffff15" stroke-width="1"/>
+      <text x="8" y="11" font-family="Segoe UI, system-ui, sans-serif" font-size="8" fill="#b7e4c7">OUTPUT: Impact Lists (DB/BL/UI) + report</text>
+      <text x="8" y="21" font-family="Segoe UI, system-ui, sans-serif" font-size="8" fill="#b7e4c7">⚠ NEW_UC_DEPENDENCY flags</text>
+    </g>
+  </g>
+
+  <!-- ui-verifier box -->
+  <g transform="translate(340,450)">
+    <rect x="0" y="0" width="240" height="158" rx="8" fill="#ffffff15" stroke="#ffffff25" stroke-width="1.5"/>
+    <rect x="0" y="0" width="240" height="24" rx="8" fill="#ffffff10"/>
+    <text x="14" y="17" font-family="Segoe UI, system-ui, sans-serif" font-size="12" font-weight="700" fill="#d8f3dc">🌐 ui-verifier</text>
+    <text x="230" y="17" text-anchor="end" font-family="Segoe UI, system-ui, sans-serif" font-size="8.5" fill="#95d5b2">Phase 3 opt.</text>
+    <!-- Steps -->
+    <text x="14" y="42" font-family="Segoe UI, system-ui, sans-serif" font-size="10" fill="#b7e4c7">Step 7A: playwright-analysis</text>
+    <text x="14" y="57" font-family="Segoe UI, system-ui, sans-serif" font-size="8.5" fill="#b7e4c7">Browser MCP exclusively — optional</text>
+    <!-- Tools -->
+    <g transform="translate(14,63)">
+      <rect x="0" y="0" width="118" height="20" rx="4" fill="#ffffff15"/>
+      <text x="6" y="14" font-family="Segoe UI, system-ui, sans-serif" font-size="9" fill="#d8f3dc">⬡ browser automation</text>
+    </g>
+    <g transform="translate(14,87)">
+      <rect x="0" y="0" width="124" height="20" rx="4" fill="#ffffff15"/>
+      <text x="6" y="14" font-family="Segoe UI, system-ui, sans-serif" font-size="9" fill="#d8f3dc">⬡ visual verification</text>
+    </g>
+    <!-- Note -->
+    <text x="14" y="123" font-family="Segoe UI, system-ui, sans-serif" font-size="8" fill="#b7e4c7">Callable pre-UC (orchestrator) or</text>
+    <text x="14" y="134" font-family="Segoe UI, system-ui, sans-serif" font-size="8" fill="#b7e4c7">post-impact (impact-analyst)</text>
+    <!-- Output -->
+    <g transform="translate(14,140)">
+      <rect x="0" y="0" width="212" height="14" rx="6" fill="#ffffff10" stroke="#ffffff15" stroke-width="1"/>
+      <text x="8" y="10.5" font-family="Segoe UI, system-ui, sans-serif" font-size="8" fill="#b7e4c7">OUTPUT: screen analysis .md + screenshots</text>
+    </g>
+  </g>
+
+  <!-- delivery-agent box -->
+  <g transform="translate(600,450)">
+    <rect x="0" y="0" width="240" height="158" rx="8" fill="#ffffff15" stroke="#ffffff25" stroke-width="1.5"/>
+    <rect x="0" y="0" width="240" height="24" rx="8" fill="#ffffff10"/>
+    <text x="14" y="17" font-family="Segoe UI, system-ui, sans-serif" font-size="12" font-weight="700" fill="#d8f3dc">📦 delivery-agent</text>
+    <text x="230" y="17" text-anchor="end" font-family="Segoe UI, system-ui, sans-serif" font-size="8.5" fill="#95d5b2">Phase 4</text>
+    <!-- Steps -->
+    <text x="14" y="42" font-family="Segoe UI, system-ui, sans-serif" font-size="10" fill="#b7e4c7">Steps: 9, 10, 11</text>
+    <text x="14" y="57" font-family="Segoe UI, system-ui, sans-serif" font-size="8.5" fill="#b7e4c7">9: proposal · 10: dev assign · 11: test cases</text>
+    <!-- Tools -->
+    <g transform="translate(14,63)">
+      <rect x="0" y="0" width="106" height="20" rx="4" fill="#ffffff15"/>
+      <text x="6" y="14" font-family="Segoe UI, system-ui, sans-serif" font-size="9" fill="#d8f3dc">⬡ solution proposal</text>
+      <rect x="110" y="0" width="100" height="20" rx="4" fill="#ffffff15"/>
+      <text x="116" y="14" font-family="Segoe UI, system-ui, sans-serif" font-size="9" fill="#d8f3dc">⬡ dev assignment</text>
+    </g>
+    <g transform="translate(14,87)">
+      <rect x="0" y="0" width="86" height="20" rx="4" fill="#ffffff15"/>
+      <text x="6" y="14" font-family="Segoe UI, system-ui, sans-serif" font-size="9" fill="#d8f3dc">⬡ test cases</text>
+    </g>
+    <!-- Note -->
+    <text x="14" y="123" font-family="Segoe UI, system-ui, sans-serif" font-size="8" fill="#b7e4c7">Pure file I/O — no MCP tools</text>
+    <!-- Output -->
+    <g transform="translate(14,129)">
+      <rect x="0" y="0" width="212" height="26" rx="6" fill="#ffffff10" stroke="#ffffff15" stroke-width="1"/>
+      <text x="8" y="11" font-family="Segoe UI, system-ui, sans-serif" font-size="8" fill="#b7e4c7">OUTPUT: NAVRH-ZMENY · DEV · TC docs</text>
+      <text x="8" y="21" font-family="Segoe UI, system-ui, sans-serif" font-size="8" fill="#b7e4c7">in configured document language</text>
+    </g>
+  </g>
+
+  <!-- Results return path (7→4 loop / result summaries) -->
+  <line x1="858" y1="424" x2="858" y2="290" stroke="#9d4edd" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#arrowHeadPurple)"/>
+  <text x="874" y="356" transform="rotate(-90 874 356)" font-family="Segoe UI, system-ui, sans-serif" font-size="8" fill="#9d4edd">results · NEW_UC_DEPENDENCY → 7→4 loop</text>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!-- TIER 3: HUMAN REVIEW GATES -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <line x1="450" y1="622" x2="450" y2="640" stroke="#d4732a" stroke-width="2" marker-end="url(#arrowHeadOrange)"/>
+
+  <rect x="60" y="640" width="780" height="130" rx="10" fill="url(#approvalGrad)" filter="url(#shadow)" opacity="0.95"/>
+  <rect x="60" y="640" width="780" height="28" rx="10" fill="#7f320e"/>
+  <text x="90" y="659" font-family="Segoe UI, system-ui, sans-serif" font-size="11" font-weight="700" fill="#ffd9b0">TIER 3 — HUMAN REVIEW GATES × 3</text>
+  <text x="830" y="659" text-anchor="end" font-family="Segoe UI, system-ui, sans-serif" font-size="9" fill="#ffd9b0">all owned by ba-orchestrator — STOP &amp; confirm</text>
+
+  <!-- Gate 1 -->
+  <g transform="translate(80,674)">
+    <rect x="0" y="0" width="236" height="84" rx="6" fill="#ffffff20"/>
+    <text x="12" y="18" font-family="Segoe UI, system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#fff3e0">GATE 1 — Phase 1 Review</text>
+    <text x="12" y="34" font-family="Segoe UI, system-ui, sans-serif" font-size="8" fill="#ffe0b2">after Steps 1–3 → before Phase 2</text>
+    <text x="12" y="48" font-family="Segoe UI, system-ui, sans-serif" font-size="8" fill="#ffe0b2">presents: BA Brief, FR/NFR table</text>
+    <text x="12" y="62" font-family="Segoe UI, system-ui, sans-serif" font-size="8" fill="#ffe0b2">STOP until the user explicitly confirms</text>
+  </g>
+
+  <!-- Gate 2 -->
+  <g transform="translate(333,674)">
+    <rect x="0" y="0" width="236" height="84" rx="6" fill="#ffffff20"/>
+    <text x="12" y="18" font-family="Segoe UI, system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#fff3e0">GATE 2 — Phase 2 Review</text>
+    <text x="12" y="34" font-family="Segoe UI, system-ui, sans-serif" font-size="8" fill="#ffe0b2">after Steps 4–5 → before impact-analyst</text>
+    <text x="12" y="48" font-family="Segoe UI, system-ui, sans-serif" font-size="8" fill="#ffe0b2">presents: UC docs, diagrams of the active Step-5 path</text>
+    <text x="12" y="62" font-family="Segoe UI, system-ui, sans-serif" font-size="8" fill="#ffe0b2">STOP until the user explicitly confirms</text>
+  </g>
+
+  <!-- Gate 3 -->
+  <g transform="translate(586,674)">
+    <rect x="0" y="0" width="236" height="84" rx="6" fill="#ffffff20"/>
+    <text x="12" y="18" font-family="Segoe UI, system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#fff3e0">GATE 3 — Approval Gate</text>
+    <text x="12" y="34" font-family="Segoe UI, system-ui, sans-serif" font-size="8" fill="#ffe0b2">after Impact Lists → before delivery-agent</text>
+    <text x="12" y="48" font-family="Segoe UI, system-ui, sans-serif" font-size="8" fill="#ffe0b2">presents: Impact Lists, risks, new deps</text>
+    <text x="12" y="62" font-family="Segoe UI, system-ui, sans-serif" font-size="8" fill="#ffe0b2">corrections propagated with handoff</text>
+  </g>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!-- DELIVERY OUTPUTS (after approval gate) -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <line x1="450" y1="770" x2="450" y2="790" stroke="#0891b2" stroke-width="2" marker-end="url(#arrowHead)"/>
+
+  <rect x="170" y="790" width="560" height="46" rx="8" fill="url(#deliverGrad)" filter="url(#shadowSmall)" opacity="0.9"/>
+  <text x="186" y="808" font-family="Segoe UI, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff">FINAL DELIVERABLES</text>
+  <text x="186" y="824" font-family="Segoe UI, system-ui, sans-serif" font-size="9" fill="#c6f0f2">Solution Proposal  →  Developer Assignment  →  Test Cases  →  Client Submission</text>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!-- LEGEND -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <g transform="translate(60,852)">
+    <rect x="0" y="0" width="12" height="12" rx="3" fill="#1a365d"/>
+    <text x="18" y="10" font-family="Segoe UI, system-ui, sans-serif" font-size="8.5" fill="#495057">Orchestrator</text>
+    <rect x="100" y="0" width="12" height="12" rx="3" fill="#2d6a4f"/>
+    <text x="118" y="10" font-family="Segoe UI, system-ui, sans-serif" font-size="8.5" fill="#495057">Subagent</text>
+    <rect x="192" y="0" width="12" height="12" rx="3" fill="#b5451a"/>
+    <text x="210" y="10" font-family="Segoe UI, system-ui, sans-serif" font-size="8.5" fill="#495057">Human review gate</text>
+    <rect x="316" y="0" width="12" height="12" rx="3" fill="#7b2cbf"/>
+    <text x="334" y="10" font-family="Segoe UI, system-ui, sans-serif" font-size="8.5" fill="#495057">Context handoff</text>
+    <text x="840" y="10" text-anchor="end" font-family="Segoe UI, system-ui, sans-serif" font-size="8" font-style="italic" fill="#6c757d">State handoff: file paths only (no shared context)</text>
+  </g>
+
+  <!-- Figure caption -->
+  <text x="450" y="872" text-anchor="middle" font-family="Segoe UI, system-ui, sans-serif" font-size="9" fill="#6c757d" font-style="italic">Figure 1: Orchestrator-subagent architecture with three operational tiers (updated 2026-10-23 — Steps 5/6/8 exclusive by EA availability)</text>
+</svg>

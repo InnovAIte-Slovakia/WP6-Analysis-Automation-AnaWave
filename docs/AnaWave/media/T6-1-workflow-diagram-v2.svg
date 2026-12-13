@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" width="900" height="500">
+  <defs>
+    <style>
+      .phase-rect { fill: #e3f2fd; stroke: #1976d2; stroke-width: 2; rx: 8; }
+      .step-rect { fill: #fff; stroke: #424242; stroke-width: 1.5; rx: 4; }
+      .step-rect-mandatory { fill: #ffeb3b; stroke: #f57f17; stroke-width: 1.5; rx: 4; }
+      .step-rect-optional { fill: #e8f5e9; stroke: #388e3c; stroke-width: 1.5; rx: 4; }
+      .arrow { fill: none; stroke: #424242; stroke-width: 2; marker-end: url(#arrowhead); }
+      .phase-title { font-family: Arial, sans-serif; font-size: 16px; font-weight: bold; fill: #1976d2; }
+      .step-label { font-family: Arial, sans-serif; font-size: 11px; fill: #424242; }
+      .time-label { font-family: Arial, sans-serif; font-size: 10px; fill: #757575; }
+      .legend-text { font-family: Arial, sans-serif; font-size: 12px; fill: #424242; }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#424242"/>
+    </marker>
+  </defs>
+  
+  <!-- Title -->
+  <text x="450" y="25" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#1976d2">
+    Four-Phase CHR Processing Pipeline (v1)
+  </text>
+  
+  <!-- Phase 1: Discovery & Analysis -->
+  <rect x="30" y="60" width="200" height="188" class="phase-rect"/>
+  <text x="130" y="85" text-anchor="middle" class="phase-title">Phase 1: Discovery</text>
+  <text x="130" y="100" text-anchor="middle" class="phase-title">&amp; Analysis</text>
+  
+  <!-- Step 1 -->
+  <rect x="35" y="115" width="190" height="28" class="step-rect-mandatory"/>
+  <text x="130" y="133" text-anchor="middle" class="step-label">1. Ana Doc Guard (MANDATORY)</text>
+  
+  <!-- Step 2 -->
+  <rect x="35" y="148" width="190" height="28" class="step-rect"/>
+  <text x="130" y="166" text-anchor="middle" class="step-label">2. Read CHR Specification</text>
+  
+  <!-- Step 3 -->
+  <rect x="35" y="181" width="190" height="28" class="step-rect"/>
+  <text x="130" y="199" text-anchor="middle" class="step-label">3. Elicit Requirements</text>
+  
+  <text x="130" y="220" text-anchor="middle" class="time-label">~10 min (AI)</text>
+  <text x="130" y="233" text-anchor="middle" class="time-label">1.5-3.5h (Human)</text>
+  
+  <!-- Phase 2: Impact Analysis -->
+  <rect x="250" y="60" width="200" height="206" class="phase-rect"/>
+  <text x="350" y="85" text-anchor="middle" class="phase-title">Phase 2: Impact Analysis</text>
+  
+  <!-- Step 4 -->
+  <rect x="255" y="100" width="190" height="28" class="step-rect"/>
+  <text x="350" y="118" text-anchor="middle" class="step-label">4. EA Model Analysis</text>
+  
+  <!-- Step 5 -->
+  <rect x="255" y="133" width="190" height="28" class="step-rect-mandatory"/>
+  <text x="350" y="151" text-anchor="middle" class="step-label">5. Impact Identification (MANDATORY)</text>
+  
+  <!-- Step 5A -->
+  <rect x="255" y="166" width="190" height="28" class="step-rect-optional"/>
+  <text x="350" y="184" text-anchor="middle" class="step-label">5A. Playwright Analysis (Optional)</text>
+  
+  <!-- Step 6 -->
+  <rect x="255" y="199" width="190" height="28" class="step-rect"/>
+  <text x="350" y="217" text-anchor="middle" class="step-label">6. EA Changes Proposal</text>
+  
+  <text x="350" y="238" text-anchor="middle" class="time-label">~20 min (AI)</text>
+  <text x="350" y="251" text-anchor="middle" class="time-label">1.5-3.5h (Human)</text>
+  
+  <!-- Phase 3: Design & Documentation -->
+  <rect x="470" y="60" width="200" height="155" class="phase-rect"/>
+  <text x="570" y="85" text-anchor="middle" class="phase-title">Phase 3: Design</text>
+  <text x="570" y="100" text-anchor="middle" class="phase-title">&amp; Documentation</text>
+  
+  <!-- Step 7 -->
+  <rect x="475" y="115" width="190" height="28" class="step-rect-mandatory"/>
+  <text x="570" y="133" text-anchor="middle" class="step-label">7. Create Use Case (MANDATORY)</text>
+  
+  <!-- Step 8 -->
+  <rect x="475" y="148" width="190" height="28" class="step-rect"/>
+  <text x="570" y="166" text-anchor="middle" class="step-label">8. Create Diagrams</text>
+  
+  <text x="570" y="187" text-anchor="middle" class="time-label">~20 min (AI)</text>
+  <text x="570" y="200" text-anchor="middle" class="time-label">2.5-5.0h (Human)</text>
+  
+  <!-- Phase 4: Delivery -->
+  <rect x="690" y="60" width="180" height="160" class="phase-rect"/>
+  <text x="780" y="85" text-anchor="middle" class="phase-title">Phase 4: Delivery</text>
+  
+  <!-- Step 9 -->
+  <rect x="695" y="100" width="170" height="28" class="step-rect"/>
+  <text x="780" y="118" text-anchor="middle" class="step-label">9. Solution Proposal</text>
+  
+  <!-- Step 10 -->
+  <rect x="695" y="133" width="170" height="28" class="step-rect"/>
+  <text x="780" y="151" text-anchor="middle" class="step-label">10. Developer Assignment</text>
+  
+  <!-- Step 11 -->
+  <rect x="695" y="166" width="170" height="28" class="step-rect"/>
+  <text x="780" y="184" text-anchor="middle" class="step-label">11. Test Cases</text>
+  
+  <text x="780" y="205" text-anchor="middle" class="time-label">~15 min (AI)</text>
+  
+  <!-- Arrows between phases -->
+  <path d="M230 150 L250 150" class="arrow"/>
+  <path d="M450 150 L470 150" class="arrow"/>
+  <path d="M670 150 L690 150" class="arrow"/>
+  
+  <!-- Legend -->
+  <rect x="30" y="300" width="15" height="15" class="step-rect-mandatory"/>
+  <text x="55" y="312" class="legend-text">Mandatory Step</text>
+  
+  <rect x="180" y="300" width="15" height="15" class="step-rect"/>
+  <text x="205" y="312" class="legend-text">Standard Step</text>
+  
+  <rect x="330" y="300" width="15" height="15" class="step-rect-optional"/>
+  <text x="355" y="312" class="legend-text">Optional Step</text>
+  
+  <!-- Total Time -->
+  <text x="780" y="260" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#1976d2">
+    Total: ~65-80 min (AI)
+  </text>
+  <text x="780" y="280" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#757575">
+    6.5-14.5h (Human)
+  </text>
+  
+</svg>

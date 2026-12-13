@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- AnaWave BA Pipeline workflow (readable presentation layout, 1920x1080).
+     Source of truth: docs/ba-pipeline/workflow/workflow-diagram.md (mermaid version). -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1100" viewBox="0 0 1920 1100" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+    <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/>
+    </marker>
+    <marker id="ahs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+    <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1920" height="1100" fill="#ffffff"/>
+
+  <text x="60" y="48" font-size="26" font-weight="700" fill="#0f172a">AnaWave — BA Pipeline Workflow</text>
+  <text x="60" y="76" font-size="14" fill="#475569">Processing a Change Request (CHR): agents, skills, human approval gates, feedback loops — Phases 1–4, Steps 0–11</text>
+
+  <!-- ================= USER ================= -->
+  <rect x="50" y="406" width="200" height="48" rx="24" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+  <text x="150" y="434" font-size="13" font-weight="600" fill="#1e293b" text-anchor="middle">👤 Business Analyst</text>
+  <path d="M250,430 H275 V208 H314" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#ah)"/>
+
+  <!-- ================= ORCHESTRATOR PANEL ================= -->
+  <rect x="300" y="120" width="830" height="520" rx="16" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+  <text x="316" y="150" font-size="17" font-weight="700" fill="#065f46">🟩 ba-orchestrator — primary agent (anawave/primary)</text>
+  <text x="316" y="172" font-size="12" fill="#047857">runs Phases 1–2 inline · owns human gates · injects config · verifies subagent output</text>
+
+  <rect x="320" y="190" width="790" height="36" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+  <text x="330" y="213" font-size="13" font-weight="600" fill="#065f46">Step 0 · read ba-pipeline-instructions.md → inject config downstream (folders · templates · naming · tools)</text>
+
+  <rect x="320" y="234" width="790" height="28" rx="8" fill="#f0fdf4" stroke="#34d399" stroke-width="1"/>
+  <text x="330" y="246" font-size="11" fill="#166534">Decision · Simple: 1→2→3→4→(7)→(9→10) · Complex: +(5)→(6→7→7A→8)→(9→10→11) · mandatory steps: 1, 2, 3, 4, 7</text>
+  <text x="330" y="259" font-size="11" fill="#166534">Steps 5 / 6 / 8 branch EXCLUSIVELY on EA availability (default: Mermaid) — EA Yes runs the EA path only, never both</text>
+
+  <!-- ===== PHASE 1 ===== -->
+  <rect x="320" y="270" width="350" height="330" rx="12" fill="#ffffff" stroke="#3b82f6" stroke-width="2"/>
+  <text x="336" y="296" font-size="14" font-weight="700" fill="#1e40af">📘 PHASE 1 · Discovery — inline skills</text>
+
+  <rect x="336" y="310" width="318" height="40" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="346" y="328" font-size="13" font-weight="600" fill="#0c4a6e">1 · ana-doc-guard</text>
+  <text x="346" y="344" font-size="11" fill="#075985">complexity + document map</text>
+
+  <line x1="495" y1="350" x2="495" y2="362" stroke="#334155" stroke-width="2" marker-end="url(#ah)"/>
+
+  <rect x="336" y="364" width="318" height="40" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="346" y="382" font-size="13" font-weight="600" fill="#0c4a6e">2 · read-change-request-specification</text>
+  <text x="346" y="398" font-size="11" fill="#075985">→ BA Brief</text>
+
+  <line x1="495" y1="404" x2="495" y2="416" stroke="#334155" stroke-width="2" marker-end="url(#ah)"/>
+
+  <rect x="336" y="418" width="318" height="40" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="346" y="436" font-size="13" font-weight="600" fill="#0c4a6e">3 · elicit-requirements</text>
+  <text x="346" y="452" font-size="11" fill="#075985">→ FR / NFR table</text>
+
+  <line x1="495" y1="458" x2="495" y2="480" stroke="#334155" stroke-width="2" marker-end="url(#ah)"/>
+
+  <polygon points="495,482 585,520 495,558 405,520" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+  <text x="495" y="512" font-size="13" font-weight="700" fill="#7f1d1d" text-anchor="middle">🚦 GATE 1</text>
+  <text x="495" y="528" font-size="10.5" fill="#7f1d1d" text-anchor="middle">approve Brief</text>
+  <text x="495" y="543" font-size="10.5" fill="#7f1d1d" text-anchor="middle">+ FR/NFR</text>
+
+  <path d="M405,520 C 385,520 328,506 328,484 L 328,404 C 328,398 330,394 336,394" fill="none" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#ahr)"/>
+  <text x="344" y="472" font-size="10" fill="#dc2626">changes → re-run 2–3</text>
+
+  <!-- ===== PHASE 2 ===== -->
+  <rect x="740" y="270" width="350" height="330" rx="12" fill="#ffffff" stroke="#3b82f6" stroke-width="2"/>
+  <text x="756" y="296" font-size="14" font-weight="700" fill="#1e40af">📗 PHASE 2 · UC Design — inline skills</text>
+
+  <rect x="756" y="310" width="318" height="40" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="766" y="328" font-size="13" font-weight="600" fill="#0c4a6e">4 · write-use-cases</text>
+  <text x="766" y="344" font-size="11" fill="#075985">→ UC_XXXX docs (docx)</text>
+
+  <line x1="915" y1="350" x2="915" y2="362" stroke="#334155" stroke-width="2" marker-end="url(#ah)"/>
+
+  <rect x="756" y="364" width="318" height="68" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="766" y="382" font-size="13" font-weight="600" fill="#0c4a6e">5 · create-diagrams-in-mermaid</text>
+  <text x="766" y="397" font-size="11" fill="#075985">complex only · EA No (default) → UC/BPMN/SEQ .md</text>
+  <text x="766" y="411" font-size="11" fill="#075985">EA Yes → create-diagrams-in-ea · EA Test package</text>
+  <text x="766" y="425" font-size="11" fill="#075985">(delegated to impact-analyst · no .md copies)</text>
+
+  <line x1="915" y1="432" x2="915" y2="444" stroke="#334155" stroke-width="2" marker-end="url(#ah)"/>
+
+  <polygon points="915,446 1005,484 915,522 825,484" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+  <text x="915" y="476" font-size="13" font-weight="700" fill="#7f1d1d" text-anchor="middle">🚦 GATE 2</text>
+  <text x="915" y="492" font-size="10.5" fill="#7f1d1d" text-anchor="middle">approve UCs</text>
+  <text x="915" y="507" font-size="10.5" fill="#7f1d1d" text-anchor="middle">+ diagrams</text>
+
+  <rect x="776" y="534" width="280" height="44" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="916" y="551" font-size="12" font-weight="600" fill="#9a3412" text-anchor="middle">📌 git commit diagram baseline</text>
+  <text x="916" y="566" font-size="10.5" fill="#9a3412" text-anchor="middle">Mermaid mode only · issue ref #NNN — EA mode: none</text>
+
+  <path d="M825,484 C 802,484 748,466 748,444 L 748,356 C 748,348 750,344 756,344" fill="none" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#ahr)"/>
+  <text x="758" y="442" font-size="10" fill="#dc2626">changes → Step 4</text>
+
+  <path d="M585,520 H700 V330 H752" fill="none" stroke="#16a34a" stroke-width="2" marker-end="url(#ahg)"/>
+  <text x="596" y="512" font-size="10" font-weight="600" fill="#16a34a">approved → Phase 2</text>
+
+  <path d="M756,318 C 712,316 700,360 658,436" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#ahs)"/>
+  <text x="682" y="368" font-size="10" fill="#475569">iteration 4↔3</text>
+
+  <path d="M916,578 V594 H1120 V256 H1146" fill="none" stroke="#16a34a" stroke-width="2" marker-end="url(#ahg)"/>
+  <text x="922" y="588" font-size="10" font-weight="600" fill="#16a34a">approved → delegation</text>
+
+  <!-- ================= PHASE 3 PANEL ================= -->
+  <rect x="1150" y="120" width="350" height="520" rx="16" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
+  <text x="1166" y="150" font-size="17" font-weight="700" fill="#854d0e">📙 PHASE 3 · Impact Analysis</text>
+
+  <rect x="1166" y="168" width="318" height="46" rx="10" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
+  <text x="1178" y="188" font-size="13" font-weight="700" fill="#713f12">🟨 impact-analyst (subagent)</text>
+  <text x="1178" y="205" font-size="11" fill="#78350f">delegated by orchestrator · Steps 5b (EA Yes) · 6–8</text>
+
+  <line x1="1325" y1="214" x2="1325" y2="232" stroke="#334155" stroke-width="2" marker-end="url(#ah)"/>
+
+  <rect x="1166" y="236" width="318" height="54" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="1176" y="254" font-size="13" font-weight="600" fill="#0c4a6e">6 · analyze-mermaid-diagrams</text>
+  <text x="1176" y="269" font-size="11" fill="#075985">EA No (default) → .md Element Registry</text>
+  <text x="1176" y="283" font-size="11" fill="#075985">EA Yes → analyze-ea-model · never both</text>
+
+  <line x1="1325" y1="286" x2="1325" y2="302" stroke="#334155" stroke-width="2" marker-end="url(#ah)"/>
+
+  <rect x="1166" y="306" width="318" height="44" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="1176" y="324" font-size="13" font-weight="600" fill="#0c4a6e">7 · identify-impact-analysis</text>
+  <text x="1176" y="340" font-size="11" fill="#075985">db-guru / mongo-guru · service map → UI/BL/DB</text>
+
+  <line x1="1325" y1="350" x2="1325" y2="362" stroke="#334155" stroke-width="2" marker-end="url(#ah)"/>
+
+  <rect x="1172" y="366" width="306" height="40" rx="8" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.5" stroke-dasharray="6 3"/>
+  <text x="1182" y="384" font-size="13" font-weight="600" fill="#312e81">7A · ui-verifier (subagent)</text>
+  <text x="1182" y="400" font-size="11" fill="#4338ca">playwright-analysis — optional</text>
+
+  <line x1="1325" y1="406" x2="1325" y2="422" stroke="#334155" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ahs)"/>
+
+  <rect x="1166" y="426" width="318" height="40" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="1176" y="444" font-size="13" font-weight="600" fill="#0c4a6e">8 · propose-model-changes</text>
+  <text x="1176" y="460" font-size="11" fill="#075985">Mermaid .md edits · EA Yes: ea_create_or_update_*</text>
+
+  <rect x="1166" y="482" width="318" height="44" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="1176" y="500" font-size="12" font-weight="700" fill="#9a3412">⚠️ if NEW_UC_DEPENDENCY flagged:</text>
+  <text x="1176" y="516" font-size="11" fill="#9a3412">loop back to Step 4 → re-delegate Phase 3 (7→4)</text>
+
+  <line x1="1325" y1="526" x2="1325" y2="540" stroke="#334155" stroke-width="2" marker-end="url(#ah)"/>
+
+  <polygon points="1325,542 1415,580 1325,618 1235,580" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+  <text x="1325" y="570" font-size="13" font-weight="700" fill="#7f1d1d" text-anchor="middle">🚦 GATE 3</text>
+  <text x="1325" y="585" font-size="10.5" fill="#7f1d1d" text-anchor="middle">approve</text>
+  <text x="1325" y="601" font-size="10.5" fill="#7f1d1d" text-anchor="middle">impact lists</text>
+
+  <path d="M1235,580 C 1200,578 1158,552 1158,528 L 1158,288 C 1158,282 1160,280 1166,280" fill="none" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#ahr)"/>
+  <text x="1170" y="419" font-size="10" fill="#dc2626">changes → re-run 6–8</text>
+
+  <path d="M1415,580 H1520 V258 H1536" fill="none" stroke="#16a34a" stroke-width="2" marker-end="url(#ahg)"/>
+  <text x="1516" y="570" font-size="10" font-weight="600" fill="#16a34a" text-anchor="end">approved → delivery</text>
+
+  <!-- ================= PHASE 4 PANEL ================= -->
+  <rect x="1540" y="120" width="330" height="520" rx="16" fill="#faf5ff" stroke="#9333ea" stroke-width="2"/>
+  <text x="1556" y="150" font-size="17" font-weight="700" fill="#6b21a8">📕 PHASE 4 · Delivery</text>
+
+  <rect x="1556" y="168" width="298" height="46" rx="10" fill="#e9d5ff" stroke="#7e22ce" stroke-width="1.5"/>
+  <text x="1568" y="188" font-size="13" font-weight="700" fill="#581c87">🟪 delivery-agent (subagent · leaf)</text>
+  <text x="1568" y="205" font-size="11" fill="#6b21a8">delegated after Gate 3 · Steps 9–11</text>
+
+  <line x1="1705" y1="214" x2="1705" y2="232" stroke="#334155" stroke-width="2" marker-end="url(#ah)"/>
+
+  <rect x="1556" y="236" width="298" height="40" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="1566" y="254" font-size="13" font-weight="600" fill="#0c4a6e">9 · create-solution-proposal</text>
+  <text x="1566" y="270" font-size="11" fill="#075985">→ client proposal (NAVRH-ZMENY)</text>
+
+  <line x1="1705" y1="276" x2="1705" y2="292" stroke="#334155" stroke-width="2" marker-end="url(#ah)"/>
+
+  <rect x="1556" y="296" width="298" height="40" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="1566" y="314" font-size="13" font-weight="600" fill="#0c4a6e">10 · create-dev-assignment</text>
+  <text x="1566" y="330" font-size="11" fill="#075985">→ DEV-[ID] task</text>
+
+  <line x1="1705" y1="336" x2="1705" y2="352" stroke="#334155" stroke-width="2" marker-end="url(#ah)"/>
+
+  <rect x="1556" y="356" width="298" height="40" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="1566" y="374" font-size="13" font-weight="600" fill="#0c4a6e">11 · write-test-cases</text>
+  <text x="1566" y="390" font-size="11" fill="#075985">complex path → TC-[ID] doc</text>
+
+  <line x1="1705" y1="396" x2="1705" y2="412" stroke="#334155" stroke-width="2" marker-end="url(#ah)"/>
+
+  <rect x="1562" y="416" width="286" height="40" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6 3"/>
+  <text x="1572" y="434" font-size="13" font-weight="600" fill="#1e293b">🔎 post-dispatch verification</text>
+  <text x="1572" y="450" font-size="11" fill="#475569">skill loads · paths · naming · markers</text>
+
+  <line x1="1705" y1="456" x2="1705" y2="472" stroke="#334155" stroke-width="2" marker-end="url(#ah)"/>
+
+  <rect x="1556" y="476" width="298" height="64" rx="32" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="1705" y="502" font-size="14" font-weight="700" fill="#14532d" text-anchor="middle">📦 Deliverables</text>
+  <text x="1705" y="522" font-size="11.5" fill="#166534" text-anchor="middle">Proposal · DEV assignment · Test cases</text>
+
+  <!-- ================= BOTTOM BAND ================= -->
+  <!-- Externals -->
+  <rect x="60" y="700" width="540" height="220" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="76" y="728" font-size="14" font-weight="700" fill="#334155">🔌 External tools &amp; data (MCP / files)</text>
+
+  <rect x="76" y="744" width="250" height="48" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.2"/>
+  <text x="86" y="762" font-size="12" font-weight="600" fill="#0f172a">🗄 SQL DB — db-guru</text>
+  <text x="86" y="778" font-size="10.5" fill="#475569">used by Step 7 · db-find-table, db-describe-table ▸</text>
+
+  <rect x="342" y="744" width="242" height="48" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.2"/>
+  <text x="352" y="762" font-size="12" font-weight="600" fill="#0f172a">🍃 MongoDB — mongo-guru</text>
+  <text x="352" y="778" font-size="10.5" fill="#475569">used by Step 7 when DB is document-based</text>
+
+  <rect x="76" y="802" width="250" height="48" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.2"/>
+  <text x="86" y="820" font-size="12" font-weight="600" fill="#0f172a">🧪 Playwright browser</text>
+  <text x="86" y="836" font-size="10.5" fill="#475569">used by Step 7A via ui-verifier</text>
+
+  <rect x="342" y="802" width="242" height="48" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.2"/>
+  <text x="352" y="820" font-size="12" font-weight="600" fill="#0f172a">📐 arch .md diagrams (Mermaid)</text>
+  <text x="352" y="836" font-size="10.5" fill="#475569">Steps 5 / 6 / 8 — Mermaid mode · filepath#nodeID</text>
+
+  <rect x="76" y="860" width="508" height="48" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.2"/>
+  <text x="86" y="878" font-size="12" font-weight="600" fill="#0f172a">🏢 Enterprise Architect MCP — optional, config-gated (default off)</text>
+  <text x="86" y="894" font-size="10.5" fill="#475569">EA Yes: Step 5 create-diagrams-in-ea (Test package) · Steps 6/8 EA path</text>
+
+  <!-- Feedback loops -->
+  <rect x="620" y="700" width="880" height="220" rx="14" fill="#fff1f2" stroke="#fda4af" stroke-width="1.5"/>
+  <text x="636" y="728" font-size="14" font-weight="700" fill="#b91c1c">↩ Feedback loops (pipeline always iterates on your feedback)</text>
+
+  <text x="640" y="756" font-size="12" fill="#7f1d1d">• GATE 1 changes → re-run Steps 2–3 (re-read CHR, re-elicit requirements)</text>
+  <text x="640" y="780" font-size="12" fill="#7f1d1d">• GATE 2 changes → re-write use cases (Step 4); unclear wording returns to Step 3 (4↔3) — EA Yes: re-delegate EA diagrams</text>
+  <text x="640" y="804" font-size="12" fill="#7f1d1d">• NEW_UC_DEPENDENCY flag (Step 8) → re-enter Step 4, re-delegate Phase 3 (the 7→4 loop)</text>
+  <text x="640" y="828" font-size="12" fill="#7f1d1d">• GATE 3 changes → impact-analyst re-runs Steps 6–8</text>
+  <text x="640" y="852" font-size="12" fill="#7f1d1d">• Post-dispatch verification fails → delivery-agent corrects paths / naming / template markers</text>
+  <text x="640" y="880" font-size="11" fill="#9f1239">Nothing proceeds past a 🚦 gate without your explicit confirmation.</text>
+
+  <!-- Legend -->
+  <rect x="1520" y="700" width="360" height="220" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="1536" y="728" font-size="14" font-weight="700" fill="#334155">Legend</text>
+
+  <rect x="1536" y="740" width="18" height="12" rx="3" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+  <text x="1562" y="750" font-size="11" fill="#334155">primary agent (inline Phases 1–2)</text>
+  <rect x="1536" y="758" width="18" height="12" rx="3" fill="#fde68a" stroke="#b45309" stroke-width="1"/>
+  <text x="1562" y="768" font-size="11" fill="#334155">impact-analyst (subagent)</text>
+  <rect x="1536" y="776" width="18" height="12" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1"/>
+  <text x="1562" y="786" font-size="11" fill="#334155">ui-verifier (subagent)</text>
+  <rect x="1536" y="794" width="18" height="12" rx="3" fill="#e9d5ff" stroke="#7e22ce" stroke-width="1"/>
+  <text x="1562" y="804" font-size="11" fill="#334155">delivery-agent (subagent, leaf)</text>
+  <rect x="1536" y="812" width="18" height="12" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+  <text x="1562" y="822" font-size="11" fill="#334155">skill / step</text>
+  <polygon points="1545,844 1552,856 1545,868 1538,856" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="1562" y="840" font-size="11" fill="#334155">human gate — pipeline stops until</text>
+  <text x="1562" y="856" font-size="11" fill="#334155">you approve</text>
+  <line x1="1540" y1="884" x2="1570" y2="884" stroke="#334155" stroke-width="2"/>
+  <text x="1580" y="888" font-size="11" fill="#334155">forward flow</text>
+  <line x1="1540" y1="896" x2="1570" y2="896" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="1580" y="900" font-size="11" fill="#334155">feedback / optional</text>
+
+  <!-- Footer -->
+  <text x="60" y="946" font-size="10.5" fill="#94a3b8">Mermaid source of truth: docs/ba-pipeline/workflow/workflow-diagram.md · project values injected from ba-pipeline-instructions.md (Step 0)</text>
+  <text x="60" y="966" font-size="10.5" fill="#94a3b8">Deliverables are authored in Slovak per project config; code identifiers in English.</text>
+  <text x="1860" y="946" font-size="10.5" fill="#94a3b8" text-anchor="end">Generated/modified by AI Kilo Code 7.4.22-gratex-016, used model litellm/glm-5.3-flash</text>
+</svg>

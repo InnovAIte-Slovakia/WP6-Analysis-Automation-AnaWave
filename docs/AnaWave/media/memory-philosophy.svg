@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="810" viewBox="0 0 1100 810" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+  <!-- Generated/modified by AI Kilo Code 7.8.1-gratex-019, used model deepseek-v4-flash -->
+  <desc>Closed-loop wheel describing the skill-memory philosophy: Retrieve, Analyze, Learn, Apply, Capture, Share, surrounded by governance guard rails and grounded in a snapshot of the .memory/anawave store (67 memories, 17 skill folders).</desc>
+
+  <rect width="1100" height="810" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="550" y="34" text-anchor="middle" font-size="21" font-weight="bold" fill="#222">Skill Memory Philosophy</text>
+  <text x="550" y="57" font-size="11.5" fill="#666" text-anchor="middle">A closed learning loop from .kilo/reference/memory.md — grounded in 67 analyzed memories across 17 skill folders in .memory/anawave/</text>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 16 16" markerWidth="15" markerHeight="15" refX="14" refY="8" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M2,3 L15,8 L2,13 Z" fill="#9a9a9a"/>
+    </marker>
+  </defs>
+
+  <!-- ===== Cycle ring ===== -->
+  <circle cx="540" cy="400" r="230" fill="none" stroke="#dcdcdc" stroke-width="2"/>
+
+  <!-- Clockwise arc arrows in the gaps (theta -66..-54, -6..6, 54..66, 114..126, 174..186, 234..246) -->
+  <g fill="none" stroke="#9a9a9a" stroke-width="2.5" marker-end="url(#arrow)">
+    <path d="M633.55,189.88 A230,230 0 0 1 675.19,213.93"/>
+    <path d="M768.74,375.96 A230,230 0 0 1 768.74,424.04"/>
+    <path d="M675.19,586.07 A230,230 0 0 1 633.55,610.12"/>
+    <path d="M446.45,610.12 A230,230 0 0 1 404.81,586.07"/>
+    <path d="M311.26,424.04 A230,230 0 0 1 311.26,375.96"/>
+    <path d="M404.81,213.93 A230,230 0 0 1 446.45,189.88"/>
+  </g>
+
+  <!-- ===== Hub ===== -->
+  <circle cx="540" cy="400" r="105" fill="#2f3b52"/>
+  <text x="540" y="378" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">LEARN ONCE,</text>
+  <text x="540" y="400" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">REUSE FOREVER</text>
+  <line x1="470" y1="416" x2="610" y2="416" stroke="#5b6b85" stroke-width="1"/>
+  <text x="540" y="436" text-anchor="middle" font-size="10" fill="#c6d0e0">memory compounds;</text>
+  <text x="540" y="450" text-anchor="middle" font-size="10" fill="#c6d0e0">skills stay lean</text>
+
+  <!-- ===== Node 1: RETRIEVE (top, 540,170) ===== -->
+  <circle cx="540" cy="170" r="78" fill="#ffffff" stroke="#4e79a7" stroke-width="2.5"/>
+  <circle cx="540" cy="122" r="12" fill="#4e79a7"/>
+  <text x="540" y="126" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffffff">1</text>
+  <text x="540" y="162" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#4e79a7">RETRIEVE</text>
+  <text x="540" y="182" text-anchor="middle" font-size="9" fill="#444">grep prompt: newest first</text>
+  <text x="540" y="195" text-anchor="middle" font-size="9" fill="#444">consult memory on errors</text>
+
+  <!-- ===== Node 2: ANALYZE (739.2,285) ===== -->
+  <circle cx="739.2" cy="285" r="78" fill="#ffffff" stroke="#4e79a7" stroke-width="2.5"/>
+  <circle cx="739.2" cy="237" r="12" fill="#4e79a7"/>
+  <text x="739.2" y="241" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffffff">2</text>
+  <text x="739.2" y="277" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#4e79a7">ANALYZE</text>
+  <text x="739.2" y="297" text-anchor="middle" font-size="9" fill="#444">read all candidates</text>
+  <text x="739.2" y="310" text-anchor="middle" font-size="9" fill="#444">(not just grep!)</text>
+
+  <!-- ===== Node 3: LEARN (739.2,515) ===== -->
+  <circle cx="739.2" cy="515" r="78" fill="#ffffff" stroke="#59a14f" stroke-width="2.5"/>
+  <circle cx="739.2" cy="467" r="12" fill="#59a14f"/>
+  <text x="739.2" y="471" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffffff">3</text>
+  <text x="739.2" y="507" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#59a14f">LEARN</text>
+  <text x="739.2" y="527" text-anchor="middle" font-size="9" fill="#444">pitfalls → rules</text>
+  <text x="739.2" y="540" text-anchor="middle" font-size="9" fill="#444">→ next checklist</text>
+
+  <!-- ===== Node 4: APPLY (540,630) ===== -->
+  <circle cx="540" cy="630" r="78" fill="#ffffff" stroke="#59a14f" stroke-width="2.5"/>
+  <circle cx="540" cy="582" r="12" fill="#59a14f"/>
+  <text x="540" y="586" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffffff">4</text>
+  <text x="540" y="622" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#59a14f">APPLY</text>
+  <text x="540" y="642" text-anchor="middle" font-size="9" fill="#444">follow Solution,</text>
+  <text x="540" y="655" text-anchor="middle" font-size="9" fill="#444">adapt to this task</text>
+
+  <!-- ===== Node 5: CAPTURE (340.8,515) ===== -->
+  <circle cx="340.8" cy="515" r="78" fill="#ffffff" stroke="#f28e2b" stroke-width="2.5"/>
+  <circle cx="340.8" cy="467" r="12" fill="#f28e2b"/>
+  <text x="340.8" y="471" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffffff">5</text>
+  <text x="340.8" y="507" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#f28e2b">CAPTURE</text>
+  <text x="340.8" y="527" text-anchor="middle" font-size="9" fill="#444">checklist: write</text>
+  <text x="340.8" y="540" text-anchor="middle" font-size="9" fill="#444">unless trivial</text>
+
+  <!-- ===== Node 6: SHARE (340.8,285) ===== -->
+  <circle cx="340.8" cy="285" r="78" fill="#ffffff" stroke="#f28e2b" stroke-width="2.5"/>
+  <circle cx="340.8" cy="237" r="12" fill="#f28e2b"/>
+  <text x="340.8" y="241" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffffff">6</text>
+  <text x="340.8" y="277" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#f28e2b">SHARE</text>
+  <text x="340.8" y="297" text-anchor="middle" font-size="9" fill="#444">canonical file +</text>
+  <text x="340.8" y="310" text-anchor="middle" font-size="9" fill="#444">relative symlink</text>
+
+  <!-- ===== Left legend: three phase groups ===== -->
+  <g font-size="10.5" fill="#333">
+    <rect x="20" y="320" width="190" height="76" rx="8" fill="#f7f9fc" stroke="#e2e8f0"/>
+    <circle cx="38" cy="343" r="6" fill="#4e79a7"/>
+    <text x="52" y="347" font-weight="bold">CONSUME (1–2)</text>
+    <text x="38" y="366">read before you write;</text>
+    <text x="38" y="381">analyze, don't just grep</text>
+
+    <rect x="20" y="410" width="190" height="76" rx="8" fill="#f7fbf6" stroke="#dcefe0"/>
+    <circle cx="38" cy="433" r="6" fill="#59a14f"/>
+    <text x="52" y="437" font-weight="bold">INTERNALIZE (3–4)</text>
+    <text x="38" y="456">pitfalls become rules,</text>
+    <text x="38" y="471">not prose in the skill</text>
+
+    <rect x="20" y="500" width="190" height="76" rx="8" fill="#fffaf3" stroke="#f5e3cc"/>
+    <circle cx="38" cy="523" r="6" fill="#f28e2b"/>
+    <text x="52" y="527" font-weight="bold">PRODUCE (5–6)</text>
+    <text x="38" y="546">every finished task</text>
+    <text x="38" y="561">leaves a trace</text>
+  </g>
+
+  <!-- ===== Right card: guard rails ===== -->
+  <rect x="870" y="110" width="212" height="252" rx="10" fill="#fbfbfd" stroke="#c9cede" stroke-dasharray="6 4"/>
+  <rect x="870" y="110" width="212" height="30" rx="10" fill="#2f3b52"/>
+  <rect x="870" y="130" width="212" height="10" fill="#2f3b52"/>
+  <text x="976" y="130" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">GUARD RAILS</text>
+  <g font-size="10" fill="#333">
+    <text x="886" y="164">• English prose everywhere</text>
+    <text x="886" y="186">• No absolute paths → $HOME</text>
+    <text x="886" y="202">  or repo-relative only</text>
+    <text x="886" y="224">• 13-digit ms timestamps</text>
+    <text x="886" y="246">• Front matter + Prompt /</text>
+    <text x="886" y="262">  Solution / Pitfalls required</text>
+    <text x="886" y="284">• Relative symlinks (check</text>
+    <text x="886" y="300">  with lstat — Win: copies)</text>
+    <text x="886" y="322">• Committed to git = shared,</text>
+    <text x="886" y="338">  outside .kilo/ permissions</text>
+  </g>
+
+  <!-- ===== Right card: store snapshot ===== -->
+  <rect x="870" y="384" width="212" height="240" rx="10" fill="#f7f9fc" stroke="#dde3ec"/>
+  <rect x="870" y="384" width="212" height="30" rx="10" fill="#4e79a7"/>
+  <rect x="870" y="404" width="212" height="10" fill="#4e79a7"/>
+  <text x="976" y="404" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">STORE SNAPSHOT</text>
+  <g font-size="10" fill="#333">
+    <text x="886" y="438">• 67 memories · 17 skill folders</text>
+    <text x="886" y="458">• 14 with entries, 3 empty</text>
+    <text x="886" y="478">• 100% have Prompt + Solution</text>
+    <text x="886" y="494">  + Pitfalls (67/67)</text>
+    <text x="886" y="514">• 64/67 canonical ms filenames</text>
+    <text x="886" y="534">  (3 legacy YYYYMMDD-HHMMSS)</text>
+    <text x="886" y="554">• 3 shared-entry groups —</text>
+    <text x="886" y="570">  copies, not symlinks (Windows)</text>
+    <text x="886" y="590">• avg 3.3 KB · busiest:</text>
+    <text x="886" y="606">  create-solution-proposal (24)</text>
+  </g>
+
+  <!-- ===== Loop caption + legend ===== -->
+  <text x="540" y="738" text-anchor="middle" font-size="11" fill="#555" font-style="italic">Closed loop: applied solutions yield new pitfalls → captured → shared → found by the next session.</text>
+  <g font-size="10.5" fill="#444">
+    <rect x="360" y="756" width="14" height="14" fill="#4e79a7"/>
+    <text x="380" y="768">consume</text>
+    <rect x="460" y="756" width="14" height="14" fill="#59a14f"/>
+    <text x="480" y="768">internalize</text>
+    <rect x="580" y="756" width="14" height="14" fill="#f28e2b"/>
+    <text x="600" y="768">produce</text>
+  </g>
+
+  <!-- Footnote -->
+  <text x="550" y="795" text-anchor="middle" font-size="9.5" fill="#999">Sources: .kilo/reference/memory.md (protocol) + .memory/anawave/ (67 files analyzed, 2026-09-17 → 2026-10-13) · Generated/modified by AI Kilo Code 7.8.1-gratex-019, used model deepseek-v4-flash</text>
+</svg>

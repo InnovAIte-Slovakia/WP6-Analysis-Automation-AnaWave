@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" width="900" height="480">
+  <defs>
+    <style>
+      .phase-rect { fill: #e3f2fd; stroke: #1976d2; stroke-width: 2; rx: 8; }
+      .step-rect { fill: #fff; stroke: #424242; stroke-width: 1.5; rx: 4; }
+      .arrow { fill: none; stroke: #424242; stroke-width: 2; marker-end: url(#arrowhead); }
+      .phase-title { font-family: Arial, sans-serif; font-size: 16px; font-weight: bold; fill: #1976d2; }
+      .step-label { font-family: Arial, sans-serif; font-size: 11px; fill: #424242; }
+      .time-label { font-family: Arial, sans-serif; font-size: 10px; fill: #757575; }
+      .note-text { font-family: Arial, sans-serif; font-size: 12px; fill: #757575; font-style: italic; }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#424242"/>
+    </marker>
+  </defs>
+  
+  <!-- Title -->
+  <text x="450" y="25" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#1976d2">
+    Four-Phase CHR Processing Pipeline (v1 - Original)
+  </text>
+  <text x="450" y="45" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#757575">
+    Predating the Playwright-based UI analysis extension
+  </text>
+  
+  <!-- Phase 1: Discovery & Analysis -->
+  <rect x="30" y="65" width="200" height="140" class="phase-rect"/>
+  <text x="130" y="90" text-anchor="middle" class="phase-title">Phase 1: Discovery</text>
+  <text x="130" y="105" text-anchor="middle" class="phase-title">&amp; Analysis</text>
+  
+  <!-- Step 1 -->
+  <rect x="45" y="120" width="170" height="25" class="step-rect"/>
+  <text x="130" y="136" text-anchor="middle" class="step-label">1. Ana Doc Guard</text>
+  
+  <!-- Step 2 -->
+  <rect x="45" y="150" width="170" height="25" class="step-rect"/>
+  <text x="130" y="166" text-anchor="middle" class="step-label">2. Read CHR Specification</text>
+  
+  <!-- Step 3 -->
+  <rect x="45" y="180" width="170" height="25" class="step-rect"/>
+  <text x="130" y="196" text-anchor="middle" class="step-label">3. Elicit Requirements</text>
+  
+  <!-- Phase 2: Impact Analysis -->
+  <rect x="250" y="65" width="200" height="140" class="phase-rect"/>
+  <text x="350" y="90" text-anchor="middle" class="phase-title">Phase 2: Impact Analysis</text>
+  
+  <!-- Step 4 -->
+  <rect x="265" y="105" width="170" height="25" class="step-rect"/>
+  <text x="350" y="121" text-anchor="middle" class="step-label">4. EA Model Analysis</text>
+  
+  <!-- Step 5 -->
+  <rect x="265" y="135" width="170" height="25" class="step-rect"/>
+  <text x="350" y="151" text-anchor="middle" class="step-label">5. Impact Identification</text>
+  
+  <!-- Step 6 -->
+  <rect x="265" y="165" width="170" height="25" class="step-rect"/>
+  <text x="350" y="181" text-anchor="middle" class="step-label">6. EA Changes Proposal</text>
+  
+  <!-- Phase 3: Design & Documentation -->
+  <rect x="470" y="65" width="200" height="140" class="phase-rect"/>
+  <text x="570" y="90" text-anchor="middle" class="phase-title">Phase 3: Design</text>
+  <text x="570" y="105" text-anchor="middle" class="phase-title">&amp; Documentation</text>
+  
+  <!-- Step 7 -->
+  <rect x="485" y="120" width="170" height="25" class="step-rect"/>
+  <text x="570" y="136" text-anchor="middle" class="step-label">7. Create Use Case</text>
+  
+  <!-- Step 8 -->
+  <rect x="485" y="150" width="170" height="25" class="step-rect"/>
+  <text x="570" y="166" text-anchor="middle" class="step-label">8. Create Diagrams</text>
+  
+  <!-- Step 9 -->
+  <rect x="485" y="180" width="170" height="25" class="step-rect"/>
+  <text x="570" y="196" text-anchor="middle" class="step-label">9. Solution Proposal</text>
+  
+  <!-- Phase 4: Delivery -->
+  <rect x="690" y="65" width="180" height="140" class="phase-rect"/>
+  <text x="780" y="90" text-anchor="middle" class="phase-title">Phase 4: Delivery</text>
+  
+  <!-- Step 10 -->
+  <rect x="705" y="105" width="150" height="25" class="step-rect"/>
+  <text x="780" y="121" text-anchor="middle" class="step-label">10. Developer Assignment</text>
+  
+  <!-- Step 11 -->
+  <rect x="705" y="135" width="150" height="25" class="step-rect"/>
+  <text x="780" y="151" text-anchor="middle" class="step-label">11. Test Cases</text>
+  
+  <!-- Step 12 -->
+  <rect x="705" y="165" width="150" height="25" class="step-rect"/>
+  <text x="780" y="181" text-anchor="middle" class="step-label">12. Delivery Package</text>
+  
+  <!-- Arrows between phases -->
+  <path d="M230 135 L250 135" class="arrow"/>
+  <path d="M450 135 L470 135" class="arrow"/>
+  <path d="M670 135 L690 135" class="arrow"/>
+  
+  <!-- Note about differences -->
+  <rect x="250" y="230" width="400" height="60" fill="#fff3e0" stroke="#ff9800" stroke-width="1" rx="4"/>
+  <text x="450" y="255" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#e65100">
+    Key Differences from v2:
+  </text>
+  <text x="450" y="275" text-anchor="middle" class="note-text">
+    • Step 5A (Playwright Analysis) not yet implemented
+  </text>
+  <text x="450" y="290" text-anchor="middle" class="note-text">
+    • Use Case creation follows Impact Analysis (Step 7 after Step 6)
+  </text>
+  
+  <!-- Reference note -->
+  <text x="450" y="380" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#757575">
+    See Figure 1 for the current v2 workflow with revised step ordering
+  </text>
+  
+</svg>

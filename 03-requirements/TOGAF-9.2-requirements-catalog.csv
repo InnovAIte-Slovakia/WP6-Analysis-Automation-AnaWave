@@ -1,0 +1,6 @@
+REQ_ID,REQ_NAME,DESCRIPTION,CATEGORY,SUB_CATEGORY,PRIORITY,SOURCE,RATIONALE,OWNER,STATUS,VERSION,RELATED_ELEMENTS,ACCEPTANCE_CRITERIA,RISK,VERIFICATION_METHOD
+REQ-001,"Enter requirement name","Enter full requirement description","Functional","Business Process","Must Have","Stakeholder name or document reference","Why this requirement exists","Architecture Team","Draft","1.0","UC-XXX, BL-XXX, DB_XXX","1. Verification criterion 1; 2. Verification criterion 2","Low","Test case or inspection"
+REQ-002,"","","Non-Functional","Performance","Should Have","","","","Draft","1.0","","","Medium",""
+REQ-003,"","","Non-Functional","Security","Must Have","","","","Draft","1.0","","","High",""
+REQ-004,"","","Non-Functional","Availability","Could Have","","","","Draft","1.0","","","Low",""
+REQ-005,"","","Functional","Data Management","Must Have","","","","Draft","1.0","","","Medium",""

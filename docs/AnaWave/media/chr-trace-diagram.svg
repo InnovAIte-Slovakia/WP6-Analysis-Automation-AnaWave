@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 445" width="800" height="445">
+  <!-- Generated/modified by AI Kilo Code 7.4.22-gratex-016, used model litellm/glm-5.3-flash -->
+  <defs>
+    <style>
+      .box { fill: #e3f2fd; stroke: #1976d2; stroke-width: 2; rx: 8; }
+      .chr-box { fill: #fff3e0; stroke: #ff9800; stroke-width: 2; rx: 8; }
+      .req-box { fill: #fff9c4; stroke: #f57f17; stroke-width: 2; rx: 8; }
+      .uc-box { fill: #e1f5fe; stroke: #0277bd; stroke-width: 2; rx: 8; }
+      .arch-box { fill: #e8f5e9; stroke: #388e3c; stroke-width: 2; rx: 8; }
+      .impl-box { fill: #f3e5f5; stroke: #7b1fa2; stroke-width: 2; rx: 8; }
+      .impact-box { fill: #f5f5f5; stroke: #9e9e9e; stroke-width: 1.5; rx: 8; }
+      .arrow { fill: none; stroke: #424242; stroke-width: 2; marker-end: url(#arrowhead); }
+      .arrow-dash { fill: none; stroke: #757575; stroke-width: 1.5; stroke-dasharray: 6,4; marker-end: url(#arrowhead-gray); }
+      .arrow-green { fill: none; stroke: #388e3c; stroke-width: 1.5; marker-end: url(#arrowhead-green); }
+      .title { font-family: Arial, sans-serif; font-size: 18px; font-weight: bold; fill: #1976d2; }
+      .label { font-family: Arial, sans-serif; font-size: 13px; fill: #424242; font-weight: bold; }
+      .sublabel { font-family: Arial, sans-serif; font-size: 10px; fill: #616161; }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#424242"/>
+    </marker>
+    <marker id="arrowhead-gray" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#757575"/>
+    </marker>
+    <marker id="arrowhead-green" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#388e3c"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="800" height="445" fill="#ffffff"/>
+
+  <text x="400" y="25" text-anchor="middle" class="title">Change Request Trace Diagram</text>
+
+  <!-- CHR Input -->
+  <rect x="320" y="50" width="160" height="50" class="chr-box"/>
+  <text x="400" y="72" text-anchor="middle" class="label">Change Request</text>
+  <text x="400" y="88" text-anchor="middle" class="sublabel">Raw CHR specification</text>
+
+  <!-- Horizontal pipeline -->
+  <!-- Requirements -->
+  <rect x="30" y="135" width="150" height="60" class="req-box"/>
+  <text x="105" y="158" text-anchor="middle" class="label">Requirements</text>
+  <text x="105" y="176" text-anchor="middle" class="sublabel">FR/NFR Table</text>
+
+  <!-- Use Cases -->
+  <rect x="220" y="135" width="150" height="60" class="uc-box"/>
+  <text x="295" y="158" text-anchor="middle" class="label">Use Cases</text>
+  <text x="295" y="176" text-anchor="middle" class="sublabel">UC Documents</text>
+
+  <!-- Architecture -->
+  <rect x="410" y="135" width="150" height="60" class="arch-box"/>
+  <text x="485" y="158" text-anchor="middle" class="label">Architecture</text>
+  <text x="485" y="174" text-anchor="middle" class="sublabel">Mermaid Diagram Changes</text>
+  <text x="485" y="188" text-anchor="middle" class="sublabel">EA Test package (optional)</text>
+
+  <!-- Implementation -->
+  <rect x="600" y="135" width="150" height="60" class="impl-box"/>
+  <text x="675" y="158" text-anchor="middle" class="label">Implementation</text>
+  <text x="675" y="176" text-anchor="middle" class="sublabel">Dev Assignments</text>
+
+  <!-- Horizontal flow arrows -->
+  <path d="M180 165 L220 165" class="arrow"/>
+  <path d="M370 165 L410 165" class="arrow"/>
+  <path d="M560 165 L600 165" class="arrow"/>
+
+  <!-- Vertical traceability arrows from CHR to each stage -->
+  <path d="M340 100 L105 135" class="arrow-dash"/>
+  <path d="M370 100 L295 135" class="arrow-dash"/>
+  <path d="M430 100 L485 135" class="arrow-dash"/>
+  <path d="M460 100 L675 135" class="arrow-dash"/>
+
+  <!-- Vertical traceability to impact analysis -->
+  <path d="M105 195 L105 240" class="arrow-green"/>
+  <path d="M295 195 L295 240" class="arrow-green"/>
+  <path d="M485 195 L485 240" class="arrow-green"/>
+  <path d="M675 195 L675 240" class="arrow-green"/>
+
+  <!-- Three-Layer Impact Analysis -->
+  <rect x="30" y="245" width="740" height="70" class="impact-box"/>
+  <text x="400" y="268" text-anchor="middle" class="label">Three-Layer Impact Analysis</text>
+
+  <rect x="60" y="280" width="200" height="28" fill="#e3f2fd" stroke="#1976d2" stroke-width="1" rx="4"/>
+  <text x="160" y="298" text-anchor="middle" class="sublabel">UI Layer: Screens, Components</text>
+
+  <rect x="300" y="280" width="200" height="28" fill="#e8f5e9" stroke="#388e3c" stroke-width="1" rx="4"/>
+  <text x="400" y="298" text-anchor="middle" class="sublabel">BL Layer: Services, DACs</text>
+
+  <rect x="540" y="280" width="200" height="28" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="1" rx="4"/>
+  <text x="640" y="298" text-anchor="middle" class="sublabel">DB Layer: Tables, Views, Collections</text>
+
+  <!-- Traceability links -->
+  <rect x="30" y="340" width="740" height="50" fill="#fff9c4" stroke="#f57f17" stroke-width="1" rx="6"/>
+  <text x="400" y="360" text-anchor="middle" class="label">Traceability: FR → UC → Architecture → Implementation</text>
+  <text x="400" y="378" text-anchor="middle" class="sublabel">Bidirectional links maintained at each workflow step</text>
+
+  <!-- Legend -->
+  <rect x="30" y="405" width="12" height="12" fill="#fff9c4" stroke="#f57f17" stroke-width="1" rx="2"/>
+  <text x="48" y="416" class="sublabel">Requirements</text>
+  <rect x="140" y="405" width="12" height="12" fill="#e1f5fe" stroke="#0277bd" stroke-width="1" rx="2"/>
+  <text x="158" y="416" class="sublabel">Use Cases</text>
+  <rect x="230" y="405" width="12" height="12" fill="#e8f5e9" stroke="#388e3c" stroke-width="1" rx="2"/>
+  <text x="248" y="416" class="sublabel">Architecture</text>
+  <rect x="340" y="405" width="12" height="12" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="1" rx="2"/>
+  <text x="358" y="416" class="sublabel">Implementation</text>
+
+  <!-- Visible AI label (EU AI Act Art. 50) -->
+  <text x="30" y="438" font-family="Arial, sans-serif" font-size="8" fill="#9e9e9e">Generated/modified by AI Kilo Code 7.4.22-gratex-016, used model litellm/glm-5.3-flash</text>
+</svg>

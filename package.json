@@ -1,0 +1,9 @@
+{
+  "name": "@ai/anawave",
+  "version": "1.0.0",
+  "description": "Kilo skills for analysis tasks",
+  "bin": "./install/init.js",
+  "keywords": ["kilo", "skills"],
+  "author": "",
+  "license": "Apache-2.0"
+}

@@ -1,0 +1,34 @@
+{
+  "$comment": "Single source of truth for the EA MCP permission block rendered into agent frontmatter by install/generate-permissions.js. Each entry is rendered as '<configuredServerName>_<suffix>: <access>'. Order matters: the rendered order must match the previously hardcoded blocks. Roles: 'orchestrator' = agents/primary/ba-orchestrator.md (fully denied: all ea_* confined to impact-analyst), 'impactAnalyst' = agents/ba-pipeline/impact-analyst.md. The 'impactAnalyst' access values describe ENABLED mode (EA Available: Yes); when EA is disabled the renderer emits the same suffixes in the same order with 'deny' for every entry, keeping the marker region re-renderable.",
+  "serverNamePattern": "^[A-Za-z0-9_-]+$",
+  "roles": {
+    "orchestrator": [
+      { "suffix": "get_*", "access": "deny" },
+      { "suffix": "find_*", "access": "deny" },
+      { "suffix": "open_diagrams", "access": "deny" },
+      { "suffix": "reload_diagrams", "access": "deny" },
+      { "suffix": "select_element_in_browser", "access": "deny" },
+      { "suffix": "select_element_in_diagram", "access": "deny" },
+      { "suffix": "create_or_update_*", "access": "deny" },
+      { "suffix": "place_elements_on_diagram", "access": "deny" },
+      { "suffix": "layout_connectors", "access": "deny" },
+      { "suffix": "create_baseline", "access": "deny" },
+      { "suffix": "clone_*", "access": "deny" },
+      { "suffix": "apply_baseline", "access": "deny" },
+      { "suffix": "export_element_linked_documents", "access": "deny" },
+      { "suffix": "import_element_linked_documents", "access": "deny" }
+    ],
+    "impactAnalyst": [
+      { "suffix": "get_*", "access": "allow" },
+      { "suffix": "find_*", "access": "allow" },
+      { "suffix": "create_or_update_*", "access": "allow" },
+      { "suffix": "place_elements_on_diagram", "access": "allow" },
+      { "suffix": "layout_connectors", "access": "allow" },
+      { "suffix": "create_baseline", "access": "allow" },
+      { "suffix": "clone_*", "access": "deny" },
+      { "suffix": "apply_baseline", "access": "deny" },
+      { "suffix": "export_element_linked_documents", "access": "deny" },
+      { "suffix": "import_element_linked_documents", "access": "deny" }
+    ]
+  }
+}

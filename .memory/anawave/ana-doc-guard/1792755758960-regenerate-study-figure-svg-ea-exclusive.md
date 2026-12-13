@@ -1,0 +1,39 @@
+---
+operation: regenerate-study-figure-svg
+file: docs/subagents-ba-pipline-study/media/Figure1-orchestrator-subagent-architecture.svg
+date: 2026-10-23
+ai: litellm/glm-5.3-flash
+prompt: "are images in docs/subagents-ba-pipline-study/media up to date with the repo??" then "yes" (fix them)
+---
+
+## Prompt
+
+User asked whether both study figures in `docs/subagents-ba-pipline-study/media/` are up to date with the repo; verdict was NO (stale vs the 2026-10-20 Step-5 exclusive-by-EA-availability canon), user confirmed to fix. Requested fix: regenerate Figure 1 + Figure 2 SVGs and refresh the update notes in `SUBAGENT-PIPELINE-STUDY-v1.md`.
+
+## Solution
+
+This is the SECOND regeneration of both study figures — first pass was 2026-10-12 (see `1791802816053-regenerate-study-figure-svg.md`), which produced Mermaid-only labels that went stale again when EA returned as a config-gated tool.
+
+1. Canon sources: `docs/ba-pipeline/BA-subagent-architecture.md` tool & coupling map (Step 5 EXCLUSIVE by EA availability: EA No → `create-diagrams-in-mermaid`; EA Yes → `create-diagrams-in-ea`, delegated to `impact-analyst`, EA Test package, no `.md` copies; Steps 6/8 alternatives `analyze-ea-model` / `ea_*` apply with `ea_create_baseline`) + live agent `.kilo/agents/anawave/ba-pipeline/impact-analyst.md` (EA tools gated by injected Available flag) + sibling `processing-pipeline.svg` labels (`5. Create Diagrams (Mermaid — EA No)` / `5b. Create Diagrams in EA — EA Yes`).
+2. Figure 1 edits (kept visual identity, validated XML): subtitle → "Mermaid default · EA optional by config (Steps 5/6/8)"; Step-5 label → "Step 5: Diagrams (Mermaid — EA No)"; orchestrator artifacts line → "Mermaid .md (EA No default)"; Gate-2 presents line → "diagrams of the active Step-5 path"; impact-analyst chip1 → "⬡ diagrams/ea_*", note doubled into two lines ("EA No: .md edits (filepath#nodeID)" / "EA Yes: analyze-ea-model · ea_* apply" at y=115/125); caption dated 2026-10-23; two dated HTML comments at top (supersession pattern).
+3. Figure 2 edits: orchestrator artifacts → "BA Brief · FR/NFR · UC docs · Mermaid .md (EA No)"; impact-analyst lines → "6 diagram analysis · 7 DB/BL/UI impact · 8 model changes" and "Tools: Mermaid .md (EA No) / ea_* (EA Yes) · Service Map"; NEW dashed "STEP-5 / 6 / 8 EA-GATING" note box at translate(652,472) 222×98 in the free right area below the GATES 1&2 note, carrying the canon sentences verbatim ("Step 5: Mermaid (EA No, default) OR EA (EA Yes)" / "— exclusive, never both" / "EA Yes: create-diagrams-in-ea (impact-analyst)" / "EA Test package — no .md copies" / "Steps 6/8: analyze-ea-model · ea_* apply"); caption dated 2026-10-23; dated comments added.
+4. Doc side: appended `**Update (2026-10-23):**` second line to BOTH existing 2026-10-12 figure blockquotes in `SUBAGENT-PIPELINE-STUDY-v1.md` (explicitly superseding the "Mermaid-only" wording), added a dated tail comment; delivered research body untouched.
+5. Validated: XML parse (ElementTree) + all `url(#id)` refs resolve + no duplicate ids for both SVGs.
+
+## Pitfalls
+
+- **Default-state-figure convention**: draw the EA-No default path only; the EA-Yes path goes into labels/notes (never draw both as parallel alternatives side by side unless mirroring `processing-pipeline.svg`'s 5/5b two-box layout).
+- Figure 1 note capacity ≈ 44 chars at 8px (212px chip row usable ~196px) — the old single "Step 8 edits diagram .md files (filepath#nodeID)" line had to split into TWO note lines; the second line needed the output box row (y=129) untouched, so new lines land at y=115/125 between chips (end y=107) and output box (y=129).
+- Keep sibling-figure sentences VERBATIM ("Step 5: Mermaid (EA No, default) OR EA (EA Yes) — exclusive, never both") — auditors diff across figures; if a line is near the width budget, drop the font to 8px rather than rewording (the canon sentence loses parity otherwise).
+- Do NOT rewrite the study markdown body — add an `**Update (2026-10-23):**` second blockquote line and a dated tail comment (established supersession pattern from 2026-10-12/2026-10-20 fix passes).
+- The memory file for the T6-1 alignment (`1792501126208`) no longer matches the current `T6-1-workflow-diagram-*.svg` content — those AnaVawe figures were subsequently reworked/replaced (e.g. `fb716a1` move, later renumbering); for canon wording trust the architecture doc + `processing-pipeline.svg`, not older memory text.
+- `ba-pipeline-instructions.md` is a client-project generated artifact — never expect it in the framework repo; standalone runs in the anawave repo should use `docs/ba-pipeline/BA-subagent-architecture.md` + `.kilo/agents/anawave/` as canon.
+
+## Review follow-up (same session, 2026-10-23)
+
+A review pass found irregularities the first pass missed — both fixed:
+
+1. **Stale live reader guidance outside figure notes.** The study doc's header bullet (⚠ Historical-study blockquote) still said "Mermaid-only: Enterprise Architect has been removed" and `MERMAID-INTEGRATION-diagram.md` intro said "Since 2026-09-30 the pipeline is Mermaid-only … no modeling MCP server", plus `docs/README.md` line 49 described the figure suite as reflecting the "current Mermaid-only pipeline" — all describing an asset the canon reversal directly contradicts. LESSON: grep the WHOLE doc set for the superseded claim ("Mermaid-only", "EA removed", "no modeling MCP server") and classify each hit as historical-record (leave, has superseding note) vs live reader guidance (update in place or add Update line) BEFORE finishing — fixing only the figure-adjacent notes is not enough.
+2. **Ambiguous supersession pointer.** The tail comment said "The 2026-09-30 Mermaid-only annotation above is superseded", but TWO 2026-09-30 Mermaid-only records existed (header bullet; Section note about Enterprise Architect at ~line 238) and the section note had no inline pointer. Fixed by: header bullet updated in place (it is living reader guidance, not delivered text), section note got its own `**Update (2026-10-23):**` line, tail comment now names BOTH records and their treatments. LESSON: when a superseding comment references a prior annotation, make the reference unambiguous (name the location) and ensure every stale live note carries its own inline pointer — a reader stopping at the stale note must see the update.
+3. Bonus: README got change-log row v1.3 + dated tail comment; integration diagram got an Update blockquote + Subject reword + v1.1 change-log row + dated comment. `[index row discipline]` — when a doc's subject rewording is structural (Subject: Mermaid-only → EA-gated), update the referencing index row the same pass.
+4. Extended sweep (same canon-check pass): the identical "EA removed / Mermaid-only, delivered text preserved" live-Note pattern was still live in FOUR more companion docs and was fixed the same way: `D6.1-...-v4-study.md` (top Note + Update line + tail comment), `D6.2-Software-Tools-Software-Models.md` (top Note + Update line; Figure-1 note phrase reworded in place; tail comment), `D6.2-Overview.md` (top Note + Update line; EA-era heading parenthetical reworded; Figure-1 note phrase reworded; change-log row added), `D6.1-Overview.md` (universalization bullet "since 2026-09-30 the pipeline is Mermaid-only … no modeling server" reworded in place + tail comment). LESSON: the canon-check sweep must run over ALL `docs/` reading surfaces that state current architecture (index README, overview + reference studies, integration diagram), not only the doc(s) containing the figure under repair — the same claim is usually replicated in five+ sibling documents by the annotation pattern itself. Classification rule that worked: dated `Note (…)` blockquotes stay (history), but EVERY one must be immediately followed by a superseding `Update (…)` line; live narrative bullets (overview feature summaries) get in-place rewording + tail comment; index rows get in-place rewording + change-log row.

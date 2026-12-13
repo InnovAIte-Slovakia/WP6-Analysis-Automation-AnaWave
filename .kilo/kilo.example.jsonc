@@ -1,0 +1,941 @@
+// Generated/modified by AI Hermes Agent, used model deepseek-v4.1-flash
+{
+  "$schema": "https://app.kilo.ai/config.json",
+  // Example Kilo Code configuration for AnaWave. Copy it to .kilo/kilo.jsonc and adjust it.
+  //
+  // It is written for the Kilo Code build at https://github.com/gratex/kilocode, which resolves
+  // {env:VAR} references in a project-level kilo.jsonc. Upstream Kilo Code (7.4 and later)
+  // resolves them only in trusted config. With upstream, move the "provider" block and every
+  // MCP entry that has an {env:...} header to ~/.config/kilo/kilo.jsonc.
+  //
+  // Host names are placeholders (example.com); replace them with your LLM gateway.
+  // Environment variables to set:
+  //   LITELLM_API_KEY               key for the LLM gateway (provider and MCP servers)
+  //   GITHUB_PERSONAL_ACCESS_TOKEN  token for the GitHub MCP servers
+  // The agents in agents/ pin models as "gti-litellm/<model>", so keep that provider id or
+  // change the "model:" line in each agent file.
+  "provider": {
+    "gti-litellm": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "gti-LiteLLM",
+      "options": {
+        "baseURL": "https://litellm.example.com/",
+        "apiKey": "{env:LITELLM_API_KEY}"
+      },
+      "models": {
+        // NOTE: Per-model prompt configuration is NOT supported by the config schema.
+        // The "prompt" field here is ignored - all prompts must be configured via agent entries
+        // in the "agent" section below. Model-level prompt selection uses built-in kilocode
+        // prompts only (see system.ts provider() function for the fallback string-matching logic).
+        "Gemma4-31b": {
+          "name": "Gemma4-31b",
+          "reasoning": true,
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "attachment": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 131072,
+            "output": 16384
+          },
+          "variants": {
+            "low": {
+              "reasoningEffort": "low"
+            },
+            "medium": {
+              "reasoningEffort": "medium"
+            },
+            "high": {
+              "reasoningEffort": "high"
+            }
+          }
+        },
+        "Qwen3-32b": {
+          "name": "Qwen3-32b",
+          "reasoning": true,
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "attachment": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 131072,
+            "output": 16384
+          }
+        },
+        "azure/gpt-4.1": {
+          "name": "azure/gpt-4.1",
+          "attachment": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 1047576,
+            "output": 32768
+          }
+        },
+        "azure/gpt-4.1-mini": {
+          "name": "azure/gpt-4.1-mini",
+          "attachment": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 1047576,
+            "output": 32768
+          }
+        },
+        "azure/gpt-4o": {
+          "name": "azure/gpt-4o",
+          "attachment": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 128000,
+            "output": 16384
+          }
+        },
+        "azure/gpt-4o-mini": {
+          "name": "azure/gpt-4o-mini",
+          "attachment": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 128000,
+            "output": 16384
+          }
+        },
+        "azure/gpt-5": {
+          "name": "azure/gpt-5",
+          "reasoning": true,
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "attachment": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 400000,
+            "output": 128000
+          },
+          "variants": {
+            "low": {
+              "reasoningEffort": "low"
+            },
+            "medium": {
+              "reasoningEffort": "medium"
+            },
+            "high": {
+              "reasoningEffort": "high"
+            },
+            "xhigh": {
+              "reasoningEffort": "xhigh"
+            }
+          }
+        },
+        "azure/gpt-5-mini": {
+          "name": "azure/gpt-5-mini",
+          "reasoning": true,
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "attachment": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 400000,
+            "output": 128000
+          },
+          "variants": {
+            "minimal": {
+              "reasoningEffort": "minimal"
+            },
+            "low": {
+              "reasoningEffort": "low"
+            },
+            "medium": {
+              "reasoningEffort": "medium"
+            },
+            "high": {
+              "reasoningEffort": "high"
+            }
+          }
+        },
+        "azure/gpt-5-nano": {
+          "name": "azure/gpt-5-nano",
+          "reasoning": true,
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "attachment": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 272000,
+            "output": 128000
+          },
+          "variants": {
+            "low": {
+              "reasoningEffort": "low"
+            },
+            "medium": {
+              "reasoningEffort": "medium"
+            },
+            "high": {
+              "reasoningEffort": "high"
+            },
+            "xhigh": {
+              "reasoningEffort": "xhigh"
+            }
+          }
+        },
+        "azure/gpt-5.1": {
+          "name": "azure/gpt-5.1",
+          "reasoning": true,
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "attachment": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 400000,
+            "output": 128000
+          },
+          "variants": {
+            "low": {
+              "reasoningEffort": "low"
+            },
+            "medium": {
+              "reasoningEffort": "medium"
+            },
+            "high": {
+              "reasoningEffort": "high"
+            },
+            "xhigh": {
+              "reasoningEffort": "xhigh"
+            }
+          }
+        },
+        "azure/gpt-5.4": {
+          "name": "azure/gpt-5.4",
+          "reasoning": true,
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "attachment": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 200000,
+            "output": 64000
+          },
+          "variants": {
+            "none": {
+              "reasoningEffort": "none"
+            },
+            "low": {
+              "reasoningEffort": "low"
+            },
+            "medium": {
+              "reasoningEffort": "medium"
+            },
+            "high": {
+              "reasoningEffort": "high"
+            },
+            "xhigh": {
+              "reasoningEffort": "xhigh"
+            }
+          }
+        },
+        "azure/gpt-5.5": {
+          "name": "azure/gpt-5.5",
+          "reasoning": true,
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "attachment": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 200000,
+            "output": 128000
+          },
+          "variants": {
+            "low": {
+              "reasoningEffort": "low"
+            },
+            "medium": {
+              "reasoningEffort": "medium"
+            },
+            "high": {
+              "reasoningEffort": "high"
+            },
+            "xhigh": {
+              "reasoningEffort": "xhigh"
+            }
+          }
+        },
+        "azure/gpt-5.6-luna": {
+          "name": "azure/gpt-5.6-luna",
+          "reasoning": true,
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "attachment": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 300000,
+            "output": 128000
+          },
+          "variants": {
+            "low": {
+              "reasoningEffort": "low"
+            },
+            "medium": {
+              "reasoningEffort": "medium"
+            },
+            "high": {
+              "reasoningEffort": "high"
+            },
+            "xhigh": {
+              "reasoningEffort": "xhigh"
+            }
+          }
+        },
+        "azure/gpt-5.6-sol": {
+          "name": "azure/gpt-5.6-sol",
+          "reasoning": true,
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "attachment": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 300000,
+            "output": 128000
+          },
+          "variants": {
+            "low": {
+              "reasoningEffort": "low"
+            },
+            "medium": {
+              "reasoningEffort": "medium"
+            },
+            "high": {
+              "reasoningEffort": "high"
+            },
+            "xhigh": {
+              "reasoningEffort": "xhigh"
+            }
+          }
+        },
+        "azure/gpt-5.6-terra": {
+          "name": "azure/gpt-5.6-terra",
+          "reasoning": true,
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "attachment": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 300000,
+            "output": 128000
+          },
+          "variants": {
+            "low": {
+              "reasoningEffort": "low"
+            },
+            "medium": {
+              "reasoningEffort": "medium"
+            },
+            "high": {
+              "reasoningEffort": "high"
+            },
+            "xhigh": {
+              "reasoningEffort": "xhigh"
+            }
+          }
+        },
+        "free_gemma-4-31b": {
+          "name": "free_gemma-4-31b",
+          "reasoning": true,
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "attachment": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 262144,
+            "output": 16384
+          },
+          "variants": {
+            "low": {
+              "reasoningEffort": "low"
+            },
+            "medium": {
+              "reasoningEffort": "medium"
+            },
+            "high": {
+              "reasoningEffort": "high"
+            }
+          }
+        },
+        "free_qwen3.6-27b": {
+          "name": "free_qwen3.6-27b",
+          "reasoning": true,
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "limit": {
+            "context": 262144,
+            "output": 16384
+          },
+          "variants": {
+            "low": {
+              "reasoningEffort": "low"
+            },
+            "medium": {
+              "reasoningEffort": "medium"
+            },
+            "high": {
+              "reasoningEffort": "high"
+            }
+          }
+        },
+        "laguna-s-2.1": {
+          "name": "laguna-s-2.1",
+          "reasoning": true,
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "limit": {
+            "context": 262144,
+            "output": 32768
+          },
+          "variants": {
+            "low": {
+              "reasoningEffort": "low"
+            },
+            "medium": {
+              "reasoningEffort": "medium"
+            },
+            "high": {
+              "reasoningEffort": "high"
+            }
+          }
+        },
+        "glm-5.3": {
+          "name": "glm-5.3",
+          "reasoning": true,
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "limit": {
+            "context": 300000,
+            "output": 24576
+          },
+          "variants": {
+            "low": {
+              "reasoningEffort": "low"
+            },
+            "high": {
+              "reasoningEffort": "high"
+            },
+            "max": {
+              "reasoningEffort": "max"
+            }
+          }
+        },
+        "glm-5.3-flash": {
+          "name": "glm-5.3-flash",
+          "reasoning": true,
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "attachment": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 491520,
+            "output": 32768
+          },
+          "variants": {
+            "low": {
+              "reasoningEffort": "low"
+            },
+            "high": {
+              "reasoningEffort": "high"
+            },
+            "max": {
+              "reasoningEffort": "max"
+            }
+          }
+        },
+        "google/claude-haiku-4-5": {
+          "name": "google/claude-haiku-4-5",
+          "reasoning": true,
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "attachment": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 200000,
+            "output": 8192
+          },
+          "variants": {
+            "high": {
+              "reasoningEffort": "high"
+            },
+            "max": {
+              "reasoningEffort": "max"
+            }
+          }
+        },
+        "google/gemini-2.5-flash": {
+          "name": "google/gemini-2.5-flash",
+          "reasoning": true,
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "attachment": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 65535
+          },
+          "variants": {
+            "low": {
+              "reasoningEffort": "low"
+            },
+            "high": {
+              "reasoningEffort": "high"
+            }
+          }
+        },
+        "google/gemini-2.5-pro": {
+          "name": "google/gemini-2.5-pro",
+          "reasoning": true,
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "attachment": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 65535
+          },
+          "variants": {
+            "low": {
+              "reasoningEffort": "low"
+            },
+            "high": {
+              "reasoningEffort": "high"
+            }
+          }
+        },
+        "qwen3-coder-next": {
+          "name": "qwen3-coder-next",
+          "limit": {
+            "context": 262144,
+            "output": 32768
+          }
+        },
+        "qwen3.5-122b-a10b": {
+          "name": "qwen3.5-122b-a10b",
+          "reasoning": true,
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "limit": {
+            "context": 393216,
+            "output": 32768
+          }
+        },
+        "qwen3.8-27b": {
+          "name": "qwen3.8-27b",
+          "reasoning": true,
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "attachment": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 393216,
+            "output": 32768
+          },
+          "variants": {
+            "low": {
+              "reasoningEffort": "low"
+            },
+            "medium": {
+              "reasoningEffort": "medium"
+            },
+            "high": {
+              "reasoningEffort": "high"
+            }
+          }
+        },
+        "qwen3.6-35b-a3b": {
+          "name": "qwen3.6-35b-a3b",
+          "reasoning": true,
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "attachment": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 262144,
+            "output": 32768
+          }
+        },
+        "vision/Qwen3-32b-VL": {
+          "name": "vision/Qwen3-32b-VL",
+          "attachment": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 131072,
+            "output": 16384
+          }
+        },
+        "mimo-2.6-flash": {
+          "name": "mimo-2.6-flash"
+        },
+        "deepseek-v4.1-flash": {
+          "name": "deepseek-v4.1-flash"
+        },
+      }
+    }
+  },
+  "mcp": {
+    "playwright": {
+      "enabled": true,
+      "type": "local",
+      "command": [
+        "npx",
+        "-y",
+        "@playwright/mcp@0.0.70"
+      ]
+    },
+    "exa": {
+      "enabled": true,
+      "type": "remote",
+      "url": "https://litellm.example.com/exa/mcp",
+      "headers": {
+        "x-litellm-api-key": "Bearer {env:LITELLM_API_KEY}"
+      }
+    },
+    "context7": {
+      "enabled": true,
+      "type": "remote",
+      "url": "https://litellm.example.com/context7/mcp",
+      "headers": {
+        "x-litellm-api-key": "Bearer {env:LITELLM_API_KEY}"
+      }
+    },
+    "docs_langchain": {
+      "enabled": true,
+      "type": "remote",
+      "url": "https://litellm.example.com/docs_langchain/mcp",
+      "headers": {
+        "x-litellm-api-key": "Bearer {env:LITELLM_API_KEY}"
+      }
+    },
+    "tavily-mcp": {
+      "enabled": true,
+      "type": "remote",
+      "url": "https://litellm.example.com/tavily/mcp",
+      "headers": {
+        "x-litellm-api-key": "Bearer {env:LITELLM_API_KEY}"
+      }
+    },
+    "jina": {
+      "enabled": true,
+      "type": "remote",
+      "url": "https://litellm.example.com/jina/mcp",
+      "headers": {
+        "x-litellm-api-key": "Bearer {env:LITELLM_API_KEY}"
+      }
+    },
+    "github-issues": {
+      "enabled": true,
+      "type": "remote",
+      "url": "https://api.githubcopilot.com/mcp/x/issues/",
+      "headers": {
+        "Authorization": "Bearer {env:GITHUB_PERSONAL_ACCESS_TOKEN}"
+      }
+    },
+    "github-issues-readonly": {
+      "enabled": true,
+      "type": "remote",
+      "url": "https://api.githubcopilot.com/mcp/x/issues/readonly",
+      "headers": {
+        "Authorization": "Bearer {env:GITHUB_PERSONAL_ACCESS_TOKEN}"
+      }
+    },
+    "github-dependabot": {
+      "enabled": true,
+      "type": "remote",
+      "url": "https://api.githubcopilot.com/mcp/x/dependabot/readonly",
+      "headers": {
+        "Authorization": "Bearer {env:GITHUB_PERSONAL_ACCESS_TOKEN}"
+      }
+    },
+    "github": {
+      "enabled": true,
+      "type": "remote",
+      "url": "https://api.githubcopilot.com/mcp/x",
+      "headers": {
+        "Authorization": "Bearer {env:GITHUB_PERSONAL_ACCESS_TOKEN}"
+      }
+    },
+    // The internal MCP servers of the original setup (issue tracker, GitLab) are left out here.
+    // Optional third-party server, disabled here: npx -y runs an unpinned GitHub package.
+    "paper-search-nodejs": {
+      "enabled": false,
+      "type": "local",
+      "command": [
+        "npx",
+        "--node-options=--use-system-ca",
+        "-y",
+        "github:ainthek/paper-search-mcp-nodejs"
+      ]
+    }
+  },
+  "permission": {
+    // Bash: ask before every command in this example. Agent-level overrides in .kilo/agents/*.md
+    // take precedence. A project-level "allow" also overrides deny rules from your global config,
+    // so set it only in a project you trust.
+    "bash": "ask",
+    // START Deny all MCP tools by default (globally)
+    "playwright_*": "deny",
+    "exa_*": "deny",
+    "context7_*": "deny",
+    "docs_langchain_*": "deny",
+    "tavily-mcp_*": "deny",
+    "jina_*": "deny",
+    "github-issues_*": "deny",
+    "github-issues-readonly_*": "deny",
+    "github-dependabot_*": "deny",
+    "github_*": "deny",
+    "paper-search-nodejs_*": "deny",
+    // END Deny all MCP tools by default (globally)
+    // START kilo-playwright
+    // This MCP is enabled/disabled by VSCode setting kilo-code.new.browserAutomation.enabled
+    "kilo-playwright_browser_*": "deny"
+    // END
+  },
+  /*  WARNING: model for "Generate a title for this conversation"
+      if you don't configure small_model explicitly,
+      every new task in kilo with title generation (new prompt)
+      will end calling google/claude-haiku-4-5
+      Safe option a) small_model
+  */
+  "small_model": "gti-litellm/Qwen3-32b",
+  /*  WARNING: model for "Generate a title for this conversation"
+      Based on code investigation, the model can be explicitly set to
+      "title agent" (internal agent) using this explicit documentation
+      Safe option b) agent.title.model
+  */
+  "agent": {
+    "title": {
+      "model": "gti-litellm/Qwen3-32b"
+    }
+    // All other agents are defined as .md files in .kilo/agents/ -- they take highest precedence
+    // and are the single source of truth. Do NOT add agent definitions here.
+  }
+  /*  WARNING: model for "Generate a title for this conversation"
+      Based on code investigation, you can disable the agent by:
+      Safe option c) agent.title.disable: true
+  */
+  // "agent":{
+  //   "title":{
+  //     "disable":true
+  //   }
+  // }
+}

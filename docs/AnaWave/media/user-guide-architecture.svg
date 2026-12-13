@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 470" width="800" height="470">
+  <!-- Generated/modified by AI Kilo Code 7.4.22-gratex-016, used model litellm/glm-5.3-flash -->
+  <defs>
+    <style>
+      .box { fill: #e3f2fd; stroke: #1976d2; stroke-width: 2; rx: 8; }
+      .user-box { fill: #fff3e0; stroke: #ff9800; stroke-width: 2; rx: 8; }
+      .green-box { fill: #e8f5e9; stroke: #388e3c; stroke-width: 2; rx: 8; }
+      .purple-box { fill: #f3e5f5; stroke: #7b1fa2; stroke-width: 2; rx: 8; }
+      .warn-box { fill: #ffebee; stroke: #c62828; stroke-width: 1.5; rx: 8; }
+      .benefit-box { fill: #e8f5e9; stroke: #388e3c; stroke-width: 1.5; rx: 8; }
+      .deliverable-box { fill: #fff9c4; stroke: #f57f17; stroke-width: 1.5; rx: 8; }
+      .arrow { fill: none; stroke: #424242; stroke-width: 2; marker-end: url(#arrowhead); }
+      .arrow-dash { fill: none; stroke: #757575; stroke-width: 1.5; stroke-dasharray: 6,4; marker-end: url(#arrowhead-gray); }
+      .title { font-family: Arial, sans-serif; font-size: 18px; font-weight: bold; fill: #1976d2; }
+      .label { font-family: Arial, sans-serif; font-size: 13px; fill: #424242; font-weight: bold; }
+      .sublabel { font-family: Arial, sans-serif; font-size: 10px; fill: #616161; }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#424242"/>
+    </marker>
+    <marker id="arrowhead-gray" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#757575"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="800" height="470" fill="#ffffff"/>
+
+  <text x="400" y="25" text-anchor="middle" class="title">User Guide: AI Agent Workflow</text>
+
+  <!-- User -->
+  <rect x="320" y="50" width="160" height="55" class="user-box"/>
+  <text x="400" y="75" text-anchor="middle" class="label">User</text>
+  <text x="400" y="91" text-anchor="middle" class="sublabel">Provides CHR via prompt</text>
+
+  <!-- AI Agent -->
+  <rect x="300" y="135" width="200" height="70" class="box"/>
+  <text x="400" y="160" text-anchor="middle" class="label">AI Agent</text>
+  <text x="400" y="178" text-anchor="middle" class="sublabel">Primary BA Agent (ba-orchestrator)</text>
+  <text x="400" y="192" text-anchor="middle" class="sublabel">11-Step Skills Pipeline · 3 Human Gates</text>
+
+  <!-- Arrows User → AI Agent (bidirectional) -->
+  <path d="M360 105 L360 135" class="arrow"/>
+  <path d="M440 105 L440 135" class="arrow"/>
+  <path d="M380 135 L380 105" class="arrow-dash"/>
+  <path d="M420 135 L420 105" class="arrow-dash"/>
+
+  <!-- Integration layer -->
+  <rect x="300" y="235" width="200" height="60" class="green-box"/>
+  <text x="400" y="260" text-anchor="middle" class="label">Integration Layer</text>
+  <text x="400" y="276" text-anchor="middle" class="sublabel">File Tools · DB CLIs · Browser MCP</text>
+  <text x="400" y="289" text-anchor="middle" class="sublabel">EA MCP — optional, config-gated</text>
+
+  <!-- Arrows AI Agent → Integration Layer -->
+  <path d="M350 205 L350 235" class="arrow"/>
+  <path d="M450 205 L450 235" class="arrow"/>
+  <path d="M380 235 L380 205" class="arrow-dash"/>
+  <path d="M420 235 L420 205" class="arrow-dash"/>
+
+  <!-- Project repository -->
+  <rect x="300" y="320" width="200" height="55" class="purple-box"/>
+  <text x="400" y="343" text-anchor="middle" class="label">Project Repository</text>
+  <text x="400" y="356" text-anchor="middle" class="sublabel">Mermaid .md Diagrams, Code, DB</text>
+  <text x="400" y="369" text-anchor="middle" class="sublabel">Diagrams: default (EA No) · EA Test package</text>
+
+  <!-- Arrows Integration Layer → Repository -->
+  <path d="M350 295 L350 320" class="arrow"/>
+  <path d="M450 295 L450 320" class="arrow"/>
+  <path d="M380 320 L380 295" class="arrow-dash"/>
+  <path d="M420 320 L420 295" class="arrow-dash"/>
+
+  <!-- Deliverables Output -->
+  <rect x="270" y="395" width="260" height="40" class="deliverable-box"/>
+  <text x="400" y="413" text-anchor="middle" class="label">Complete Deliverable Package</text>
+  <text x="400" y="427" text-anchor="middle" class="sublabel">UCs, Diagrams, Proposals, Assignments, TCs</text>
+
+  <path d="M400 375 L400 395" class="arrow-dash"/>
+
+  <!-- No Manual Modeling -->
+  <rect x="40" y="135" width="220" height="75" class="warn-box"/>
+  <text x="150" y="158" text-anchor="middle" class="label" font-size="12">No Manual Modeling</text>
+  <text x="150" y="174" text-anchor="middle" class="sublabel">Users do NOT need to:</text>
+  <text x="150" y="188" text-anchor="middle" class="sublabel">• Edit diagrams by hand</text>
+  <text x="150" y="202" text-anchor="middle" class="sublabel">• Sync model artifacts manually</text>
+
+  <path d="M260 172 L300 172" class="arrow-dash"/>
+
+  <!-- Benefits -->
+  <rect x="540" y="135" width="220" height="95" class="benefit-box"/>
+  <text x="650" y="158" text-anchor="middle" class="label">Benefits</text>
+  <text x="650" y="176" text-anchor="middle" class="sublabel">• Consistent processing</text>
+  <text x="650" y="192" text-anchor="middle" class="sublabel">• 3 human review gates</text>
+  <text x="650" y="208" text-anchor="middle" class="sublabel">• Full audit trail</text>
+  <text x="650" y="224" text-anchor="middle" class="sublabel">• EU AI Act compliance</text>
+
+  <path d="M540 182 L500 182" class="arrow-dash"/>
+
+  <!-- Visible AI label (EU AI Act Art. 50) -->
+  <text x="30" y="460" font-family="Arial, sans-serif" font-size="8" fill="#9e9e9e">Generated/modified by AI Kilo Code 7.4.22-gratex-016, used model litellm/glm-5.3-flash</text>
+
+</svg>

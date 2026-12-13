@@ -1,0 +1,1 @@
+../../rules/ai-generated-content.md

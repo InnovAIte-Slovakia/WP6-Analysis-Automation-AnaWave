@@ -1,0 +1,57 @@
+{
+  "skill_name": "create-solution-proposal",
+  "note": "These eval prompts are illustrative generic fixtures (invented data), not real project context. All project-specific values (template, naming, output folder, document language, legal disclaimer) come from ba-pipeline-instructions.md at runtime.",
+  "evals": [
+    {
+      "id": 0,
+      "prompt": "Create a solution proposal for a 'statement listing with import-status filtering' feature. Based on existing analysis: change request from the operations department, requirements FR-001 (filter list by import status), FR-002 (display import status column), impact on the statement-listing screen, the statement data table with an import-status column, use case UC-101 already created in the configured CR/UC folder. Create the proposal document following the solution proposal template from the instructions file.",
+      "expected_output": "A complete solution proposal document with: document identification, organizational data, requirements sections, system impact, implementation proposal with UI/BL/DB layers, risk assessment table, testing strategy, implementation timeline, legal disclaimer from config, and AI content marking",
+      "files": [],
+      "assertions": [
+        {"text": "document_has_identification_section", "passed": true, "evidence": "Document-identification section found"},
+        {"text": "document_has_requirement_sections", "passed": true, "evidence": "Requirements sections found in document"},
+        {"text": "document_has_implementation_ui_layer", "passed": true, "evidence": "UI layer described in implementation"},
+        {"text": "document_has_implementation_bl_layer", "passed": true, "evidence": "BL layer described in implementation"},
+        {"text": "document_has_implementation_db_layer", "passed": true, "evidence": "DB layer described in implementation"},
+        {"text": "document_has_risk_table", "passed": true, "evidence": "Risk table with risks and mitigations found"},
+        {"text": "document_has_testing_section", "passed": true, "evidence": "Testing section with test scenarios found"},
+        {"text": "document_has_timeline", "passed": true, "evidence": "Implementation timeline found"},
+        {"text": "document_uses_configured_language", "passed": true, "evidence": "Document written in the configured document language"},
+        {"text": "document_has_legal_disclaimer", "passed": true, "evidence": "Legal disclaimer from config ('Legal and Branding') found"},
+        {"text": "document_has_ai_marking", "passed": true, "evidence": "AI marking line found"},
+        {"text": "document_has_summary_table", "passed": true, "evidence": "Summary-of-changes table found"}
+      ]
+    },
+    {
+      "id": 1,
+      "prompt": "Create a solution proposal for an electronic-application feature with digital-signature validation. The change request requests adding digital-signature validation. We have: FR-Z01 (upload signed documents), FR-Z02 (validate digital signature), NFR-Z01 (validation under 3 seconds). Impact: UI - new screen 'Electronic application', BL - signature validation service, DB - application table with a signature-status column. Use case UC-Z01 already documented. Create the proposal in the configured document language.",
+      "expected_output": "Complete solution proposal document with multiple requirements, both functional requirements covered, implementation details for UI/BL/DB layers, risk assessment, test scenarios, timeline, legal disclaimer from config, and AI marking",
+      "files": [],
+      "assertions": [
+        {"text": "document_has_identification_section", "passed": true, "evidence": "Document-identification section found"},
+        {"text": "document_has_two_requirements", "passed": true, "evidence": "Both requirements covered"},
+        {"text": "document_has_implementation_details", "passed": true, "evidence": "UI, BL, DB layers in implementation"},
+        {"text": "document_has_risk_assessment", "passed": true, "evidence": "Risk assessment section found"},
+        {"text": "document_has_testing_strategy", "passed": true, "evidence": "Testing strategy found"},
+        {"text": "document_uses_configured_language", "passed": true, "evidence": "Document in configured document language"},
+        {"text": "document_has_legal_disclaimer", "passed": true, "evidence": "Legal disclaimer from config found"},
+        {"text": "document_has_ai_marking", "passed": true, "evidence": "AI marking found"}
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Create a solution proposal but only provide basic change request info: business goal is to add export-to-PDF functionality for reports. Don't provide detailed requirements or use cases. See if the skill handles partial inputs gracefully and asks for required information or produces a valid document structure with placeholders.",
+      "expected_output": "A document structure following the solution proposal template with document identification, organizational data, requirements section (even if minimal), implementation proposal (noting missing details), legal disclaimer from config, and proper AI marking. Should demonstrate handling of incomplete inputs.",
+      "files": [],
+      "assertions": [
+        {"text": "document_has_basic_structure", "passed": true, "evidence": "Template structure with identification, organizational data, table of contents found"},
+        {"text": "document_has_placeholder_note", "passed": true, "evidence": "Note about required information found"},
+        {"text": "document_includes_available_info", "passed": true, "evidence": "Business goal (export to PDF) included"},
+        {"text": "document_has_basic_sections", "passed": true, "evidence": "Requirements and implementation-proposal sections found"},
+        {"text": "document_uses_configured_language", "passed": true, "evidence": "Document in configured document language"},
+        {"text": "document_has_legal_disclaimer", "passed": true, "evidence": "Legal disclaimer from config found"},
+        {"text": "document_has_ai_marking", "passed": true, "evidence": "AI marking found"}
+      ]
+    }
+  ]
+}
